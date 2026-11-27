@@ -45,6 +45,30 @@ test('the homepage states the role, the featured projects, and their evidence bo
   expect(errors).toEqual([]);
 });
 
+test('merged open-source work sits between Experience and Approach and leaves the stage stations alone', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const section = page.locator('#open-source');
+  await expect(section.getByRole('heading', { level: 2 })).toHaveText('Merged upstream.');
+  // Merged pull requests only, each linking to its own source.
+  const links = section.getByRole('list', { name: 'Merged pull requests' }).getByRole('link');
+  await expect(links).toHaveText(['TestNG #3622', 'TestNG docs #89', 'TestNG #3605', 'Maestro #3577']);
+  expect(await links.evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')))).toEqual([
+    'https://github.com/testng-team/testng/pull/3622',
+    'https://github.com/testng-team/testng-team.github.io/pull/89',
+    'https://github.com/testng-team/testng/pull/3605',
+    'https://github.com/mobile-dev-inc/Maestro/pull/3577',
+  ]);
+  // The stage maps chapters by document order, so the section must not become a station of its own.
+  expect(await page.evaluate(() => {
+    const experience = document.getElementById('experience');
+    const upstream = document.getElementById('open-source');
+    const approach = document.getElementById('approach');
+    const after = (first: Node | null, second: Node | null) => Boolean(first && second && first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING);
+    return { order: after(experience, upstream) && after(upstream, approach), stations: [...document.querySelectorAll('[data-station]')].map(element => element.getAttribute('data-station')) };
+  })).toEqual({ order: true, stations: ['hero', 'layers', 'testpulse', 'caldiy', 'llm', 'archive', 'career', 'roles', 'method', 'profile', 'closing'] });
+});
+
 test('navigation reaches every chapter and records the bookmark', async ({ page }) => {
   await withoutStage(page);
   await page.goto('/');

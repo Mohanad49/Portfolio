@@ -309,6 +309,29 @@ function setup({ motion, wide, fine }: { motion: boolean; wide: boolean; fine: b
   });
 
   slice(() => {
+  /* Upstream: no hold and no object. The title rises like the other chapter titles, the copy follows,
+     and each merged pull request arrives as it enters. Its rows hold links, so they only travel. */
+  const upstream = one('.upstream');
+  if (upstream) {
+    const title = one('.upstream-title', upstream);
+    if (title) {
+      SplitText.create(title, {
+        type: 'lines', mask: 'lines', autoSplit: true,
+        onSplit: self => gsap.from(self.lines, { yPercent: 105, duration: 1, ease: 'expo.out', stagger: 0.09, scrollTrigger: { trigger: title, start: 'top 88%', toggleActions: 'play none none reverse' } }),
+      });
+    }
+    gsap.from(all('.upstream-kind, .upstream-claim, .upstream-summary', upstream), {
+      opacity: 0, y: 34, duration: 0.9, ease: 'power3.out', stagger: 0.07,
+      scrollTrigger: { trigger: title ?? upstream, start: 'top 80%', toggleActions: 'play none none reverse' },
+    });
+    all('.upstream-list li', upstream).forEach(row => {
+      gsap.from(row, { y: 36, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: row, start: 'top 92%', toggleActions: 'play none none reverse' } });
+    });
+  }
+
+  });
+
+  slice(() => {
   /* Method: one step is in focus at a time while the lens inspects a different layer for each.
      Held, the scroll picks the step; in flow, each step's own position does. */
   const method = one('.method');
