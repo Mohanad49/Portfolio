@@ -1,5 +1,105 @@
 # Verification record
 
+## Merged open-source work on the homepage, D-030: local checkpoint, 2026-11-27
+
+A new section between Experience and Approach lists four merged pull requests.
+Nothing is pushed or deployed; production and `main` are unchanged. Base: `main` at
+`c533802` (`src` tree `3c07c36`, `tests` tree `d986474`), whose hosted run
+44548520045 passed `verify` and `windows`. Same machine as D-028 (Node 24.22.1,
+pnpm 11.17.0). The final results are for the source in `d440593`. Other work on the machine kept the load high: the one-minute
+average was 33 during the baseline matrix and about 7 at the start of the final
+one. Scripts, logs, and captures are in the ignored `.research/open-source/`.
+
+Baseline on the untouched source, then the change:
+
+| Check | Baseline | With the section |
+| --- | --- | --- |
+| `astro check` | 0 errors, 0 warnings, 0 hints | 0 errors, 0 warnings, 0 hints |
+| ESLint | clean | clean |
+| Build | 20 pages | 20 pages |
+| Playwright, 3 engines x 3 sizes | 448 passed, 12 skipped, 0 failed, 0 flaky (460) | 457 passed, 12 skipped, 0 failed, 0 flaky (469) |
+| Mobile Lighthouse, 6 routes x 3 runs | every assertion passed | every assertion passed |
+
+The build before the finish review's fixes also passed the full matrix (457
+passed, 12 skipped, 0 failed, 0 flaky, 15.2 minutes); the review's fixes changed
+only the section's layout and one line of its copy.
+
+Both matrices ran against this checkout's own preview on port 4391. The owner's
+checkout had a preview on 4173, which the config reuses outside CI, so it was not
+used. While the baseline ran, the new test sat in `tests/stage.spec.ts` for about
+a minute before it was set aside; no existing test changed.
+
+| Family | Baseline passed | Baseline skipped | Final passed | Final skipped | Failed | Flaky |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Chromium | 156 | 4 | 159 | 4 | 0 | 0 |
+| Firefox | 146 | 4 | 149 | 4 | 0 | 0 |
+| WebKit | 146 | 4 | 149 | 4 | 0 | 0 |
+
+The three extra passes per family are the new check at three sizes. The 12
+skips are the same established ones in both runs. Durations: 17.2 and 15.8
+minutes, two workers, zero retries.
+
+Mobile Lighthouse medians, thresholds unchanged:
+
+| Route | Baseline perf | Final perf | Baseline LCP | Final LCP | Baseline CLS | Final CLS | Baseline TBT | Final TBT |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| / | 98 | 98 | 1.959s | 1.886s | 0 | 0 | 140 ms | 142 ms |
+| /work/ | 99 | 99 | 1.974s | 2.017s | 0.0006 | 0.0006 | 10 ms | 21 ms |
+| /work/testpulse/ | 99 | 99 | 2.104s | 2.021s | 0 | 0 | 15 ms | 24 ms |
+| /work/caldiy/ | 100 | 99 | 1.657s | 2.025s | 0 | 0 | 12 ms | 25 ms |
+| /work/llm-evaluation/ | 99 | 99 | 1.968s | 2.019s | 0 | 0 | 22 ms | 34 ms |
+| /experience/ | 98 | 98 | 2.268s | 2.259s | 0 | 0 | 14 ms | 20 ms |
+
+Only the homepage changed; the other routes' differences are run-to-run spread
+on a shared machine.
+
+Placement and motion:
+
+- A layout probe recorded every chapter, pin, and anchor at 1440x1000, 1440x700,
+  1920x1080, 1024x768, 834x1112, 390x844, and 320x700, with the renderer chunk
+  blocked. Against the baseline: everything above the section is unchanged,
+  everything below it moved by exactly the section's height (732 pixels at
+  1440x1000, 1005 at 390x844), every pin has the same length, the same stages
+  hold, and the eleven stations keep their order. 0 differences in 209 checks.
+- From the same positions, the stage's chapter coordinate rests on the roles
+  station, where no object is in range, for the whole stretch in which the
+  section is in view. At 1440x1000 that rest grew from 138 to 870 pixels of
+  scrolling; Approach's object still arrives with Approach.
+- New check: the section lists exactly the four merged pull requests with their
+  URLs, sits between Experience and Approach, and leaves the station list as it
+  was. It fails on the base build and passes in all nine projects.
+- 320px with text at 200 percent: no overflow and no split heading word; the
+  widest word in the section's headings is 199 of 288 available pixels. Measured
+  once the body itself reported 32 pixels: in this Chromium the root takes the
+  new size at once but rem-sized text follows a frame later, so a reading taken
+  straight after the style is added still sees 16 pixels. The existing 200
+  percent checks read after one more round trip; whether that always covers the
+  frame was not examined here.
+- `/#open-source` lands with the section's top at the window's top at 1440x1000,
+  1440x700, and 390x844, and with reduced motion. Each new link is 44 pixels
+  tall, shows the two-pixel amber focus ring, and points at its pull request;
+  all four URLs return 200.
+- GPU captures (headless Chromium on Metal, one fresh page each) at 1440x1000,
+  834x1112, and 390x844 show the stage live with no object behind the section,
+  and Approach's object in the same place as before at the start of its hold.
+  Reduced-motion captures show the full section with the still.
+
+Impeccable's finish reviewer saw the before and after captures and returned
+four material fixes: put the list on the roles' right column with its top level
+with the title, step the claim down below 1024 pixels so the title leads, name
+the section in the homepage contract, and drop "and does not add to it" from the
+TestNG docs line. All four were applied, and the inline code moved to the body
+colour. On the recaptures it scored each fix resolved, found no regressions, and
+gave the disposition "ship". DESIGN.md is unchanged: an extension of a surface
+does not rewrite it. Its homepage order line now leaves the section out.
+
+Not verified here: the Windows job (branded Chrome and Edge, and the headed
+Firefox renderer check) runs only on the hosted runner. On this Mac, the Windows
+config's branded Chrome and headless Firefox projects passed on the final build
+(104 passed, 4 skipped, 0 failed, one worker); Edge is not installed here, and
+the headed renderer check was left to the runner. Real
+phones and tablets were not used; the sizes above are browser emulation.
+
 ## Release of the live stage, D-029: 2026-11-19
 
 Released on request once the hosted checks were green, after a recheck of the

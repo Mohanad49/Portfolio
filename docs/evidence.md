@@ -76,3 +76,28 @@ local copy verification. Public copy links to the retained source commits.
 - Recheck every source/demo/report link from the final rendered pages.
 - Review the final visible copy against this ledger and the supplied resume.
 - Ensure development notes and prompt sidecars are not shipped as public assets.
+
+## Merged open-source pull requests
+
+Checked on 2026-11-27 through the GitHub API. Each is merged and authored by
+Mohanad49. Pull requests still in review are left out until they merge.
+
+| Pull request | Merged (UTC) | Homepage line |
+| --- | --- | --- |
+| [testng-team/testng#3622](https://github.com/testng-team/testng/pull/3622) | 2026-11-25 | Package scans match each class path entry through its canonical path |
+| [testng-team/testng-team.github.io#89](https://github.com/testng-team/testng-team.github.io/pull/89) | 2026-11-25 | The docs say the property narrows the class path that TestNG scans |
+| [testng-team/testng#3605](https://github.com/testng-team/testng/pull/3605) | 2026-11-24 | The parallel data-provider test checks that all 2,000 results arrive |
+| [mobile-dev-inc/Maestro#3577](https://github.com/mobile-dev-inc/Maestro/pull/3577) | 2026-09-14 | A dead link in the docs is fixed |
+
+- [Issue testng-team/testng#573](https://github.com/testng-team/testng/issues/573)
+  was opened on 2014-11-21 and closed by a maintainer on 2026-11-25, after #3622
+  and docs #89 merged. #3622 says "Refs #573" and leaves step 6 of the issue
+  (classes missing from `-cp`) unchanged, so the site says the bug was open since
+  2014 and does not say the pull request fixed or closed the issue.
+- The 16 test cases are the rows of the table in #3622: each asserts the exact
+  tests that ran. With the previous `PackageUtils`, 8 of the 16 ran no test. The
+  site states only the 16 cases.
+- `./out` and symbolic links are the PR's own examples. For archives, absolute and
+  `./` paths matched nothing while a plain `samples.jar` already did, so the site
+  says "the absolute path of a `.jar`".
+- The Maestro fix changes the link in `e2e/demo_app/README.md`.

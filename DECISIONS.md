@@ -435,3 +435,24 @@ replaced on the locked branch `backup/production-2026-11-19`, beside its existin
 GitHub release, and its Vercel deployment stays available for recovery. The release, its live checks, and the recovery steps are in
 [release and recovery](docs/release.md) and [verification](docs/verification.md).
 
+## D-030: Show my merged open-source work
+
+Four of my pull requests to other projects have merged: two to TestNG, one to
+the TestNG documentation, and one to Maestro. I wanted them on the homepage
+before I announce them. Pull requests that are still in review stay off the
+site until they merge.
+
+The section sits after the two roles in Experience and before Approach. The
+stage shows no object there on any screen size, so the section moves nothing
+that is pinned or tied to the scroll: each object still arrives and leaves with
+its own chapter. Right after the three projects, the new copy would have
+scrolled over the LLM prisms, and they would have left later than they do now.
+
+It follows the project chapters: a title at the chapter scale with the serif
+word, a descriptor line, one claim, a short summary, and the pull requests as a
+ruled list beside it. The serif word is on the title because the face sets the
+year's figures with a gap after the 1. On narrow screens the list follows the copy. The title,
+copy, and rows enter like the rest of the page, and the rows only travel because
+they hold links. The section has the anchor `#open-source` and no navigation
+entry. Every line traces to its pull request; the sources are in
+[evidence](docs/evidence.md).

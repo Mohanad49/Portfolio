@@ -174,3 +174,13 @@ are linked from PR 5 and the shared verification record.
 - [x] Move `qa-portfolio-v2.0.0` to the rewritten merge; the release stays published.
 - [x] Confirm the redeploy of the rewritten merge (`7915971518`) and update the release records.
 
+## Open-source contributions on the homepage, D-030, 2026-11-27
+
+- [x] Map the homepage: section order, stations, pins, and where the stage shows no object.
+- [x] Baseline on the untouched source: check, lint, build, full matrix, mobile Lighthouse.
+- [x] Verify the four merged pull requests and issue #573 on GitHub; leave out work still in review.
+- [x] Add the section after the roles and before Approach, with its wide and narrow layouts.
+- [x] Finish review: four material fixes applied, verdict "ship".
+- [x] Rerun every check and compare with the baseline.
+- [x] Before and after captures at phone, tablet, and desktop; reduced motion; every new link.
+- [ ] Owner review. Pushing and deployment are the owner's decision.
