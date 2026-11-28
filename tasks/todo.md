@@ -195,4 +195,13 @@ are linked from PR 5 and the shared verification record.
 - [x] Checks for the complete graph without motion and for arrival and undo with motion, on every engine and size.
 - [x] Finish review: three material fixes applied, then "ship".
 - [x] Full matrix and mobile Lighthouse on the final source.
-- [ ] Owner review of the new preview, then merge PR #8. Merging deploys to production and is the owner's decision.
+- [x] Owner review of the new preview: approved on 2026-11-28, with rows undoing only off screen as intended.
+
+## Release v2.1.0, D-033, 2026-11-28
+
+- [x] Merge PR #8 at its verified head once `verify`, `windows`, and `Vercel` passed; production deployed.
+- [x] Save the replaced version on the locked branch `backup/production-2026-11-28`.
+- [x] Live checks: files against a local build, routes, redirects, headers, resume bytes, the merge motion, the stage on the GPU, and the full suite against the live site.
+- [x] Tag `qa-portfolio-v2.1.0` and publish its GitHub release.
+- [x] Record the release in `docs/release.md`, `docs/verification.md`, and D-033.
+- [ ] The desktop deep-link detour stays as it is for now, by the owner's decision.

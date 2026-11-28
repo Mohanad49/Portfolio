@@ -1,5 +1,52 @@
 # Verification record
 
+## Release v2.1.0 live checks, 2026-11-28
+
+PR 8 merged at its verified head `f15d4ef` as `a3a0a43`; both commits have the
+tree `9f3e3c3`. Vercel production deployment `8129017478` succeeded at 11:59:51
+UTC. Checks against https://myehia.vercel.app, signed out and uncached, with the
+scripts in the ignored `.research/open-source/probes/` (`live-files.mjs`,
+`live-check.mjs`, `live-stage.mjs`, `merge-behaviour.mjs`):
+
+- Files: 92 of the 96 files in a local build of the same tree are byte-identical
+  to what production serves at the same paths. The other four are the AVIF plates
+  `passage-lower` and `passage-upper` in two sizes each, whose encoder output
+  differs between Vercel's Linux build and macOS, as recorded for v2.0.0.
+- `/`, `/work/`, the three case studies, and `/experience/` return 200; a missing
+  path gets the custom 404 page; all 13 legacy `/project/N` redirects return 308
+  to their targets; the four configured security headers are set, with HSTS; and
+  no development record (`DECISIONS.md`, `docs/`, `tasks/`, `.impeccable/`,
+  `.research/`) is served.
+- The homepage has the section with its four pull request links and merge graphs,
+  and its main script is the tested chunk `main.BxRRN3sJ.js`.
+- `/resume.pdf` is the supplied resume byte for byte (191,228 bytes, SHA-256
+  `c94d04d660dbd1630b76f5074f6d776439dc39197429ebf9f4280a2168d70f90`), served as
+  `application/pdf` with the download name `Mohanad_Yehia_Software_QA_Engineer.pdf`.
+- The merge motion on production, renderer blocked, at 1440x1000 and 390x844:
+  opening `/#open-source`, leaving upward and coming back, reloading further down,
+  and reduced motion behave exactly as on the local build.
+- On this Mac's GPU, 12 fresh-page visits (desktop 1440x900 at 2x; phone 390x844
+  at 3x after its first input) started the stage with no slow-frame fallback and
+  no browser errors, and all four rows merged once the page was scrolled to them.
+  A probe that used `scrollIntoView` instead moved the smoothed wrapper rather than
+  the page on desktop, so nothing scroll-linked updated; visitors scroll the page.
+- The full Playwright suite against the live site: 465 passed, 12 skipped, and 1
+  failed (478, 20.1 minutes). The failure was "scrolling back up restores every
+  chapter to the state it had on the way down" in WebKit at 390x844: back at the
+  top of the page, the layers sentence near the top had not dimmed again within 10
+  seconds. The same test then passed 4 of 4 repeats against the live site, and it
+  passed on this tree in both local matrices and in the hosted Linux `verify` runs.
+- Hosted on `main`: the post-merge run 46142438624 passed `verify`. Its `windows`
+  job failed once, in "Back to top, the name, and the navigation land on their
+  targets in a 700px tall window" on Chrome: after Back to top the page was at 0,
+  but the headline stayed out of view for 8 seconds. The same tree had passed
+  `windows` on the pull request, and the rerun of the job passed (attempt 2), so
+  the run is green. A Back to top failure on Windows Firefox was seen once before,
+  on `953cfeb`; neither has been reproduced.
+- Saved and published: the replaced version on the locked branch
+  `backup/production-2026-11-28` (`c533802`), the annotated tag
+  `qa-portfolio-v2.1.0` on `a3a0a43`, and its GitHub release.
+
 ## Merge motion for the open-source section, D-032: 2026-11-28
 
 The owner said the section felt static and asked for a decision between leaving
