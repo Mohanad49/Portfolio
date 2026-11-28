@@ -1,10 +1,17 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { bring, released, settled, withoutStage } from './support';
 
 const stageChunk = /\/StageCanvas\.[^/]+\.js$/;
 const chapters = [['Work', '#work'], ['Experience', '#experience'], ['Approach', '#approach'], ['About', '#about'], ['Contact', '#contact']] as const;
 const isWide = (page: Page) => (page.viewportSize()?.width ?? 0) >= 1024;
+// Where each merged pull request is in its merge: its point in place and its number lit, or neither yet.
+const mergeState = (scope: Locator) => scope.locator('.upstream-list li').evaluateAll(rows => rows.map(row => {
+  const point = row.querySelector('.upstream-merge circle')?.getBoundingClientRect().width ?? -1;
+  const number = row.querySelector('.upstream-number');
+  const lit = number ? getComputedStyle(number).color === 'rgb(255, 195, 104)' : false;
+  return point > 7 && lit ? 'merged' : point === 0 && !lit ? 'waiting' : 'between';
+}));
 
 test('the homepage states the role, the featured projects, and their evidence boundaries', async ({ page }) => {
   const errors: string[] = [];
@@ -67,6 +74,34 @@ test('merged open-source work sits between Experience and Approach and leaves th
     const after = (first: Node | null, second: Node | null) => Boolean(first && second && first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING);
     return { order: after(experience, upstream) && after(upstream, approach), stations: [...document.querySelectorAll('[data-station]')].map(element => element.getAttribute('data-station')) };
   })).toEqual({ order: true, stations: ['hero', 'layers', 'testpulse', 'caldiy', 'llm', 'archive', 'career', 'roles', 'method', 'profile', 'closing'] });
+  // Without motion the merge graph is complete from the start. It is drawing, so assistive technology never meets it.
+  const graphs = section.locator('.upstream-merge');
+  await expect(graphs).toHaveCount(4);
+  for (const graph of await graphs.all()) await expect(graph).toHaveAttribute('aria-hidden', 'true');
+  expect(await mergeState(section)).toEqual(['merged', 'merged', 'merged', 'merged']);
+});
+
+test('each merged pull request merges into the upstream line as it arrives, and undoes only out of view', async ({ page }) => {
+  await withoutStage(page);
+  await page.goto('/');
+  await released(page);
+  await expect(page.locator('html')).not.toHaveClass(/is-preparing/, { timeout: 8_000 });
+  const section = page.locator('#open-source');
+  // Built from the top of the page, every row waits below the fold.
+  await expect.poll(() => mergeState(section)).toEqual(['waiting', 'waiting', 'waiting', 'waiting']);
+  const rows = section.locator('.upstream-list li');
+  for (const row of await rows.all()) await bring(row);
+  // Each row plays once it is in view, then rests complete while the next ones arrive.
+  await expect.poll(() => mergeState(section), { timeout: 8_000 }).toEqual(['merged', 'merged', 'merged', 'merged']);
+  // Leaving through the bottom edge undoes them, and the way back down merges them again.
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await settled(page);
+  await expect.poll(() => mergeState(section)).toEqual(['waiting', 'waiting', 'waiting', 'waiting']);
+  // Tabbing to a row merges it, even where the browser scrolls the link only just into view.
+  await rows.last().getByRole('link').focus();
+  await expect.poll(async () => (await mergeState(section))[3], { timeout: 8_000 }).toBe('merged');
+  await bring(rows.first());
+  await expect.poll(async () => (await mergeState(section))[0], { timeout: 8_000 }).toBe('merged');
 });
 
 test('navigation reaches every chapter and records the bookmark', async ({ page }) => {

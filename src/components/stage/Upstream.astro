@@ -18,6 +18,7 @@ const contributions = [
   </div>
   <ul class="upstream-list" aria-label="Merged pull requests">
     {contributions.map(item => <li>
+      <svg class="upstream-merge" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 42V21c0-5.5-3.5-9-8.75-9" /><circle cx="0.5" cy="12" r="3.75" /></svg>
       <a class="upstream-link" href={item.href}><span>{item.project} <span class="upstream-number">#{item.number}</span></span><Icon name="external" /></a>
       <p>{item.note}</p>
     </li>)}
