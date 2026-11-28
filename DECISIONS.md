@@ -485,3 +485,14 @@ every frame of this stretch and enlarge the renderer download. It would also
 need a station of its own, which would re-time every object after it, and new
 artwork needs concepts and my selection first. The merge costs no frame time I
 could measure; the numbers are in [verification](docs/verification.md).
+
+## D-033: Release the open-source section
+
+On 2026-11-28 I reviewed the desktop and mobile versions of the preview and
+accepted the merge motion as built: a row undoes only after it leaves the
+screen. I released it once the hosted checks passed. The version it replaced,
+`qa-portfolio-v2.0.0` with its later records commit `c533802`, is saved on the
+locked branch `backup/production-2026-11-28`, and its Vercel deployment stays
+available for recovery. The desktop deep-link detour stays as it is for now. The
+release, its live checks, and the recovery steps are in [release and
+recovery](docs/release.md) and [verification](docs/verification.md).

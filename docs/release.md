@@ -4,7 +4,49 @@ Production project: the existing Vercel project serving https://myehia.vercel.ap
 Deploy the new repository root through that project; do not create a replacement
 project or move the hostname to another project.
 
-## Current production: the live stage, v2.0.0, 2026-11-19
+## Current production: open-source contributions, v2.1.0, 2026-11-28
+
+Released on 2026-11-28, after a final review of the desktop and mobile versions
+of the hosted preview, once the hosted checks were green. PR 8 merged at its
+verified head, and the merge has the identical source tree. It adds my merged
+open-source pull requests to the homepage with their merge motion (D-030, D-032)
+and publishes my updated resume (D-031).
+
+- Verified head: `f15d4ef67cd0ec7bc46542ee196094b6fc464721`. `verify`, `windows`,
+  `Vercel`, and Vercel Preview Comments passed on it (workflow run 46140122641).
+- Production merge: `a3a0a43c028659ae2c6f2e0f53d47bce788be917`, at 11:59:29 UTC,
+  deployed as `8129017478`, successful at 11:59:51 UTC.
+- Immutable URL: https://portfolio-kbt5zcpbm-mohanad49s-projects.vercel.app.
+- Release tag and record: `qa-portfolio-v2.1.0`.
+- Post-merge run on `main`: 46142438624, green after a rerun of `windows`, whose
+  first attempt failed the Back to top test once on Chrome.
+
+Recovery points, newest first:
+
+- The version this release replaced, `qa-portfolio-v2.0.0` with its later records
+  commit `c533802dd6b67809e90256ce5437a6342fc3bf86`, was saved after the merge on
+  the locked branch `backup/production-2026-11-28`; the commit itself is unchanged.
+  Its deployment `7916642946` stays in the Vercel project:
+  https://portfolio-oie59c4w9-mohanad49s-projects.vercel.app.
+- `qa-portfolio-v1.1.0` at `21bcd9d55ecd32690bc0b898f5da9c6dc67d111b`, on the
+  locked branch `backup/production-2026-11-19`, with deployment `7386489155`:
+  https://portfolio-phdptz66z-mohanad49s-projects.vercel.app.
+- `40a24f16ec037658fb13d5509dd1ba59573f480a`, on the locked branch
+  `backup/production-2026-10-27`, with deployment `7280653313`:
+  https://portfolio-7zv8t8y73-mohanad49s-projects.vercel.app.
+- The original template keeps its recovery tag, described below.
+
+To recover, promote the retained deployment in the same Vercel project; do not
+reset or force-push `main`. A locked backup branch can also be checked out
+separately to rebuild its version. `main` requires an up-to-date pull request
+with successful `verify`, `windows`, and `Vercel` checks, plus resolved
+conversations. Administrator enforcement is enabled, force pushes and deletion
+are disabled, and all three backup branches are locked against updates. No
+second-person approval is required for this single-maintainer repository.
+
+The live checks after this release are in [verification](verification.md).
+
+## Live stage release v2.0.0, 2026-11-19
 
 Released on 2026-11-19, after a final review of the hosted preview on desktop and
 on a phone, once the hosted checks were green. PR 6 merged at its verified head,
