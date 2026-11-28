@@ -465,3 +465,23 @@ among my test automation tools. The site serves the new PDF at the same address,
 it without a change. The test that pins the file's checksum expects the new file,
 and the [evidence](docs/evidence.md) records it. The employment figures did not
 change.
+
+## D-032: Let each merged pull request merge as it arrives
+
+The open-source section had only the entrance every chapter uses, and nobody
+saw it: opening `/#open-source` played it while the page loaded, and a reader
+scrolling in found it finished within half a second. I gave the section a motion
+that says what it is about. A rule runs down the left edge of the list. As each
+pull request arrives, its branch draws up into that rule, the merge point
+appears at its name, and its number lights from the muted colour to amber.
+Rows that arrive together merge one after another. A row undoes only after it
+has left through the bottom edge, so nothing in view is taken away, and what is
+already on screen when the page is built stays as it was painted. Reduced motion
+and pages without JavaScript show the complete graph.
+
+I did not add a 3D object. The stage draws a full frame on every animation frame
+wherever the roles do not cover it, so an object here would add GPU work to
+every frame of this stretch and enlarge the renderer download. It would also
+need a station of its own, which would re-time every object after it, and new
+artwork needs concepts and my selection first. The merge costs no frame time I
+could measure; the numbers are in [verification](docs/verification.md).

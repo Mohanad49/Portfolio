@@ -185,4 +185,14 @@ are linked from PR 5 and the shared verification record.
 - [x] Before and after captures at phone, tablet, and desktop; reduced motion; every new link.
 - [x] Owner review: the owner approved the desktop and mobile preview on 2026-11-28 (PR #8).
 - [x] D-031: publish the updated resume at `/resume.pdf` and pin its new checksum.
-- [ ] Merge PR #8 once its checks pass. Merging deploys to production and is the owner's decision.
+
+## Merge motion for the open-source section, D-032, 2026-11-28
+
+- [x] Measure the section's existing motion on a built site: it played during load and was over within half a second.
+- [x] Decide between leaving it, scroll motion, or a 3D object, with desktop performance first: scroll motion only.
+- [x] Build the merge graph, its waiting and merged states, and its paths: arrival, landing, leaving upward, reload, reduced motion.
+- [x] Desktop frame cost before and after on this Mac's GPU, at 1x and 2x, and without the stage.
+- [x] Checks for the complete graph without motion and for arrival and undo with motion, on every engine and size.
+- [x] Finish review: three material fixes applied, then "ship".
+- [x] Full matrix and mobile Lighthouse on the final source.
+- [ ] Owner review of the new preview, then merge PR #8. Merging deploys to production and is the owner's decision.

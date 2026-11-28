@@ -1,5 +1,100 @@
 # Verification record
 
+## Merge motion for the open-source section, D-032: 2026-11-28
+
+The owner said the section felt static and asked for a decision between leaving
+it, scroll motion or a transition, and a 3D object, with desktop performance in
+mind. D-032 records the choice of scroll motion only. Scripts, logs, and captures
+are in the ignored `.research/open-source/` (`probes/`, `motion/`).
+
+What the old motion did on the built site (`probes/motion-now.mjs`, 1440x1000,
+live stage on this Mac's GPU): scrolling in by wheel, the copy was at 0.82 opacity
+and 6px from rest 100ms after the section arrived, and finished by 500ms. Opening
+`/#open-source` played the whole entrance while the page loaded; it had finished
+700ms after the page was ready. A visitor saw almost none of it.
+
+What changed: a 1px rule in `--line` down the list's left edge, and in each row an
+SVG branch and merge point in a gutter (2rem, 1.75rem on narrow screens). When a
+row is fully on screen, its content travels up 24px, the branch draws up into the
+rule, the point appears on the rule level with the name, and the number lights
+from `--color-muted` to amber. Rows that arrive together merge 0.16s apart. Focus
+on a row plays its merge. A row undoes only after leaving through the bottom edge,
+and what is on screen when the page is built stays as painted. Reduced motion and
+no JavaScript show the complete graph.
+
+Paths checked on the final source (`probes/merge-behaviour.mjs`, renderer blocked):
+
+| Path | Desktop 1440x1000 | Phone 390x844 |
+| --- | --- | --- |
+| Open `/#open-source` | rows merge in turn after the page's jump, all by 1.5s | the rows on screen stay as painted from the first frame |
+| Leave upward past the section | all four undo out of view | all four undo out of view |
+| Come back down | all four merge | all four merge |
+| Reload further down, scroll back up | all four merged | all four merged |
+| Reduced motion | complete graph | complete graph |
+
+The merge point sits on the rule's centre line and level with the link's centre at
+both sizes (`probes/merge-geometry.mjs`).
+
+Desktop frame cost from the end of the roles to Approach, wheel down then back up,
+alternating runs, frame gaps and long animation frames recorded in the page
+(`probes/perf-probe.mjs`). Before is `363211d`. After is the D-032 source: the 1x
+row was measured again on the final source; the other rows on the source before
+the review's three fixes, which change a trigger line, a line cap, and a focus
+listener.
+
+| Condition | Before | After |
+| --- | --- | --- |
+| Live stage, 1x, three runs | 530 frames each, median 16.7ms, p99 16.8ms, none over 20ms, no long frames, CLS 0 | 529 to 531 frames, median 16.7ms, p99 16.8ms, none over 20ms, no long frames, CLS 0 |
+| Live stage, 1x, final source, three runs | 528 to 537 frames, median 16.7ms, p99 16.8ms, 0 to 4 over 20ms, 2 long frames in one run, CLS 0 | 530 to 533 frames, median 16.7ms, p99 16.8ms, 0 to 3 over 20ms, no long frames, CLS 0 |
+| No stage, 2x, three runs | 527 frames each, none over 20ms, no long frames | 527 frames each, none over 20ms, no long frames |
+| Live stage, 2x, six runs | median 33.3ms; means of 299.8 frames, 160.3 over 20ms, 51.7 long frames, 3,396ms in long frames | median 33.3ms; means of 293.7 frames, 155.7 over 20ms, 55.3 long frames, 3,534ms in long frames |
+
+At 2x this Mac's Intel UHD Graphics 630 cannot hold the live stage at 60fps on
+either build. The differences there sit inside the run-to-run spread (the before
+build's own long-frame time ranged from 3,247 to 3,646ms) and changed direction
+in a run taken while Spotlight was indexing. Where the GPU keeps up, the two builds
+are identical; the few slow frames in the final 1x runs appear in both builds while
+a macOS media-analysis process held a core.
+
+Finish review: the first round returned "fix" with three material fixes. A row
+merged only once its top passed 84% of the viewport, so at the natural resting
+position the fully visible last row read as unmerged; it now merges once all of it
+is on screen. Round line caps painted an amber speck at the foot of every waiting
+branch; the caps are now butt. Tabbing to a row could leave it short of the trigger;
+focus now plays its merge. The second round returned "ship".
+
+Checks, D-030's final run beside the final D-032 source:
+
+| Check | D-030 final | D-032 final |
+| --- | --- | --- |
+| `astro check` | 0 errors, 0 warnings, 0 hints | 0 errors, 0 warnings, 0 hints |
+| ESLint | clean | clean |
+| Build | 20 pages | 20 pages |
+| Playwright, 3 engines x 3 sizes | 457 passed, 12 skipped, 0 failed, 0 flaky (469) | 466 passed, 12 skipped, 0 failed, 0 flaky (478, 15.5 minutes) |
+| By family | Chromium 159/4, Firefox 149/4, WebKit 149/4 | Chromium 162/4, Firefox 152/4, WebKit 152/4 |
+| Mobile Lighthouse, 6 routes x 3 runs | every assertion passed | every assertion passed |
+
+The nine added tests are the merge test on every engine and size; the reduced-motion
+section test also checks the complete graph. The source before the review's fixes
+passed the same matrix (466 passed, 12 skipped, 0 failed, 0 flaky, 14.4 minutes).
+Both ran against this checkout's own preview on port 4391.
+
+| Route | D-030 final (perf / LCP / CLS / TBT) | D-032 final |
+| --- | --- | --- |
+| `/` | 98 / 1.886s / 0 / 142ms | 98 / 1.887s / 0 / 128ms |
+| `/work/` | 99 / 2.017s | 99 / 2.019s |
+| `/work/testpulse/` | 99 / 2.021s | 99 / 2.024s |
+| `/work/caldiy/` | 99 / 2.025s | 99 / 2.105s |
+| `/work/llm-evaluation/` | 99 / 2.019s | 99 / 2.020s |
+| `/experience/` | 98 / 2.259s | 98 / 2.282s |
+
+Found while checking and not changed here: on desktop, opening any deep link
+(`/#open-source`, `/#approach`) shows another part of the page for about a second
+before it moves to the target. Production shows the top of the homepage first for
+`/#approach`; the build before this change showed the Cal.diy chapter. The page
+adds the pinned chapters' scroll space after the browser has scrolled to the
+anchor, and the jump back waits for the opening to release. It predates D-030.
+
 ## Updated resume, D-031, and owner review of D-030: 2026-11-28
 
 The branch was renamed to `feat/open-source-section` and opened as
@@ -24,7 +119,13 @@ site changed. Only the file and the checksum in `tests/portfolio.spec.ts` change
 The tests ran against this checkout's own preview on port 4391, which served
 the new checksum. The full matrix and the Windows job run on the PR. The response sets
 `Cache-Control: public, max-age=3600, must-revalidate`, so a browser that fetched
-the old PDF in the hour before a deploy can keep it until that hour ends.
+the old PDF in the hour before a deploy can keep it until that hour ends. The
+Vercel preview of `363211d` served `/resume.pdf` with the same checksum, size,
+content type, and download name, read through the owner's signed-in session.
+
+Hosted CI on `363211d`, run 46090418593, passed `verify` (16m39s) and `windows`
+(14m17s). The Windows job's Edge and headed Firefox checks, which could not run
+on this Mac, now cover D-030 and D-031.
 
 ## Merged open-source work on the homepage, D-030: local checkpoint, 2026-11-27
 
