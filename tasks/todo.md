@@ -183,4 +183,6 @@ are linked from PR 5 and the shared verification record.
 - [x] Finish review: four material fixes applied, verdict "ship".
 - [x] Rerun every check and compare with the baseline.
 - [x] Before and after captures at phone, tablet, and desktop; reduced motion; every new link.
-- [ ] Owner review. Pushing and deployment are the owner's decision.
+- [x] Owner review: the owner approved the desktop and mobile preview on 2026-11-28 (PR #8).
+- [x] D-031: publish the updated resume at `/resume.pdf` and pin its new checksum.
+- [ ] Merge PR #8 once its checks pass. Merging deploys to production and is the owner's decision.

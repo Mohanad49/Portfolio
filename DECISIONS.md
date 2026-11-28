@@ -456,3 +456,12 @@ copy, and rows enter like the rest of the page, and the rows only travel because
 they hold links. The section has the anchor `#open-source` and no navigation
 entry. Every line traces to its pull request; the sources are in
 [evidence](docs/evidence.md).
+
+## D-031: Publish my updated resume
+
+My resume now has an open-source contributions entry for TestNG and lists TestNG
+among my test automation tools. The site serves the new PDF at the same address,
+`/resume.pdf`, with the same download name, so every Resume link on the site gets
+it without a change. The test that pins the file's checksum expects the new file,
+and the [evidence](docs/evidence.md) records it. The employment figures did not
+change.

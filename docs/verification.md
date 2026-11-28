@@ -1,5 +1,31 @@
 # Verification record
 
+## Updated resume, D-031, and owner review of D-030: 2026-11-28
+
+The branch was renamed to `feat/open-source-section` and opened as
+[PR #8](https://github.com/Mohanad49/Portfolio/pull/8). The owner reviewed the
+Vercel preview of D-030 and approved the desktop and mobile versions on 2026-11-28.
+
+The owner then supplied an updated resume. `public/resume.pdf` is now that file,
+byte for byte (SHA-256 `c94d04d660dbd1630b76f5074f6d776439dc39197429ebf9f4280a2168d70f90`,
+191,228 bytes, two pages). Compared with the previous PDF, it adds an open-source
+contributions entry for TestNG and lists TestNG under test automation, with
+Allure Reports moved to the tools line; the employment figures are unchanged. The
+URL, the download name, and the response headers are unchanged, so no link on the
+site changed. Only the file and the checksum in `tests/portfolio.spec.ts` changed.
+
+| Check | Result |
+| --- | --- |
+| `astro check` | 0 errors, 0 warnings, 0 hints |
+| ESLint | clean |
+| Build | 20 pages; `dist/resume.pdf` has the new checksum |
+| Resume download and no-JavaScript resume tests, 3 engines x 3 sizes | 18 passed |
+
+The tests ran against this checkout's own preview on port 4391, which served
+the new checksum. The full matrix and the Windows job run on the PR. The response sets
+`Cache-Control: public, max-age=3600, must-revalidate`, so a browser that fetched
+the old PDF in the hour before a deploy can keep it until that hour ends.
+
 ## Merged open-source work on the homepage, D-030: local checkpoint, 2026-11-27
 
 A new section between Experience and Approach lists four merged pull requests.
