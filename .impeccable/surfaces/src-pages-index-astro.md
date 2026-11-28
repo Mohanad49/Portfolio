@@ -107,7 +107,12 @@ hand-drawn mark around "evidence."
 FORM: A fixed WebGL stage behind the document (src/scene, src/components/stage).
 Stations: hero, layers, TestPulse, Cal.diy, LLM, archive, career, roles, method,
 profile, closing. Roles has no object: it is the reading stretch on flat graphite. GSAP owns DOM choreography and publishes story and progress
-values; React Three Fiber owns the renderer and reads them.
+values; React Three Fiber owns the renderer and reads them. Upstream (D-030), the
+merged open-source pull requests between the roles and the method, is not a
+station: it reads over the running stage while the story rests at the roles
+station with no object in range, and it holds nothing. Its motion is a merge
+graph (D-032): as each pull request arrives, its branch draws up into a rule down
+the list's left edge, the merge point appears, and its number lights.
 
 MOTION: Wide screens pin the layers sentence, each project, the career figures,
 and the method while the whole stage fits; otherwise chapters flow. Career: the

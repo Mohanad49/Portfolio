@@ -435,3 +435,53 @@ replaced on the locked branch `backup/production-2026-11-19`, beside its existin
 GitHub release, and its Vercel deployment stays available for recovery. The release, its live checks, and the recovery steps are in
 [release and recovery](docs/release.md) and [verification](docs/verification.md).
 
+## D-030: Show my merged open-source work
+
+Four of my pull requests to other projects have merged: two to TestNG, one to
+the TestNG documentation, and one to Maestro. I wanted them on the homepage
+before I announce them. Pull requests that are still in review stay off the
+site until they merge.
+
+The section sits after the two roles in Experience and before Approach. The
+stage shows no object there on any screen size, so the section moves nothing
+that is pinned or tied to the scroll: each object still arrives and leaves with
+its own chapter. Right after the three projects, the new copy would have
+scrolled over the LLM prisms, and they would have left later than they do now.
+
+It follows the project chapters: a title at the chapter scale with the serif
+word, a descriptor line, one claim, a short summary, and the pull requests as a
+ruled list beside it. The serif word is on the title because the face sets the
+year's figures with a gap after the 1. On narrow screens the list follows the copy. The title,
+copy, and rows enter like the rest of the page, and the rows only travel because
+they hold links. The section has the anchor `#open-source` and no navigation
+entry. Every line traces to its pull request; the sources are in
+[evidence](docs/evidence.md).
+
+## D-031: Publish my updated resume
+
+My resume now has an open-source contributions entry for TestNG and lists TestNG
+among my test automation tools. The site serves the new PDF at the same address,
+`/resume.pdf`, with the same download name, so every Resume link on the site gets
+it without a change. The test that pins the file's checksum expects the new file,
+and the [evidence](docs/evidence.md) records it. The employment figures did not
+change.
+
+## D-032: Let each merged pull request merge as it arrives
+
+The open-source section had only the entrance every chapter uses, and nobody
+saw it: opening `/#open-source` played it while the page loaded, and a reader
+scrolling in found it finished within half a second. I gave the section a motion
+that says what it is about. A rule runs down the left edge of the list. As each
+pull request arrives, its branch draws up into that rule, the merge point
+appears at its name, and its number lights from the muted colour to amber.
+Rows that arrive together merge one after another. A row undoes only after it
+has left through the bottom edge, so nothing in view is taken away, and what is
+already on screen when the page is built stays as it was painted. Reduced motion
+and pages without JavaScript show the complete graph.
+
+I did not add a 3D object. The stage draws a full frame on every animation frame
+wherever the roles do not cover it, so an object here would add GPU work to
+every frame of this stretch and enlarge the renderer download. It would also
+need a station of its own, which would re-time every object after it, and new
+artwork needs concepts and my selection first. The merge costs no frame time I
+could measure; the numbers are in [verification](docs/verification.md).

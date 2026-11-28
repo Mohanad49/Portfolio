@@ -1,5 +1,232 @@
 # Verification record
 
+## Merge motion for the open-source section, D-032: 2026-11-28
+
+The owner said the section felt static and asked for a decision between leaving
+it, scroll motion or a transition, and a 3D object, with desktop performance in
+mind. D-032 records the choice of scroll motion only. Scripts, logs, and captures
+are in the ignored `.research/open-source/` (`probes/`, `motion/`).
+
+What the old motion did on the built site (`probes/motion-now.mjs`, 1440x1000,
+live stage on this Mac's GPU): scrolling in by wheel, the copy was at 0.82 opacity
+and 6px from rest 100ms after the section arrived, and finished by 500ms. Opening
+`/#open-source` played the whole entrance while the page loaded; it had finished
+700ms after the page was ready. A visitor saw almost none of it.
+
+What changed: a 1px rule in `--line` down the list's left edge, and in each row an
+SVG branch and merge point in a gutter (2rem, 1.75rem on narrow screens). When a
+row is fully on screen, its content travels up 24px, the branch draws up into the
+rule, the point appears on the rule level with the name, and the number lights
+from `--color-muted` to amber. Rows that arrive together merge 0.16s apart. Focus
+on a row plays its merge. A row undoes only after leaving through the bottom edge,
+and what is on screen when the page is built stays as painted. Reduced motion and
+no JavaScript show the complete graph.
+
+Paths checked on the final source (`probes/merge-behaviour.mjs`, renderer blocked):
+
+| Path | Desktop 1440x1000 | Phone 390x844 |
+| --- | --- | --- |
+| Open `/#open-source` | rows merge in turn after the page's jump, all by 1.5s | the rows on screen stay as painted from the first frame |
+| Leave upward past the section | all four undo out of view | all four undo out of view |
+| Come back down | all four merge | all four merge |
+| Reload further down, scroll back up | all four merged | all four merged |
+| Reduced motion | complete graph | complete graph |
+
+The merge point sits on the rule's centre line and level with the link's centre at
+both sizes (`probes/merge-geometry.mjs`).
+
+Desktop frame cost from the end of the roles to Approach, wheel down then back up,
+alternating runs, frame gaps and long animation frames recorded in the page
+(`probes/perf-probe.mjs`). Before is `363211d`. After is the D-032 source: the 1x
+row was measured again on the final source; the other rows on the source before
+the review's three fixes, which change a trigger line, a line cap, and a focus
+listener.
+
+| Condition | Before | After |
+| --- | --- | --- |
+| Live stage, 1x, three runs | 530 frames each, median 16.7ms, p99 16.8ms, none over 20ms, no long frames, CLS 0 | 529 to 531 frames, median 16.7ms, p99 16.8ms, none over 20ms, no long frames, CLS 0 |
+| Live stage, 1x, final source, three runs | 528 to 537 frames, median 16.7ms, p99 16.8ms, 0 to 4 over 20ms, 2 long frames in one run, CLS 0 | 530 to 533 frames, median 16.7ms, p99 16.8ms, 0 to 3 over 20ms, no long frames, CLS 0 |
+| No stage, 2x, three runs | 527 frames each, none over 20ms, no long frames | 527 frames each, none over 20ms, no long frames |
+| Live stage, 2x, six runs | median 33.3ms; means of 299.8 frames, 160.3 over 20ms, 51.7 long frames, 3,396ms in long frames | median 33.3ms; means of 293.7 frames, 155.7 over 20ms, 55.3 long frames, 3,534ms in long frames |
+
+At 2x this Mac's Intel UHD Graphics 630 cannot hold the live stage at 60fps on
+either build. The differences there sit inside the run-to-run spread (the before
+build's own long-frame time ranged from 3,247 to 3,646ms) and changed direction
+in a run taken while Spotlight was indexing. Where the GPU keeps up, the two builds
+are identical; the few slow frames in the final 1x runs appear in both builds while
+a macOS media-analysis process held a core.
+
+Finish review: the first round returned "fix" with three material fixes. A row
+merged only once its top passed 84% of the viewport, so at the natural resting
+position the fully visible last row read as unmerged; it now merges once all of it
+is on screen. Round line caps painted an amber speck at the foot of every waiting
+branch; the caps are now butt. Tabbing to a row could leave it short of the trigger;
+focus now plays its merge. The second round returned "ship".
+
+Checks, D-030's final run beside the final D-032 source:
+
+| Check | D-030 final | D-032 final |
+| --- | --- | --- |
+| `astro check` | 0 errors, 0 warnings, 0 hints | 0 errors, 0 warnings, 0 hints |
+| ESLint | clean | clean |
+| Build | 20 pages | 20 pages |
+| Playwright, 3 engines x 3 sizes | 457 passed, 12 skipped, 0 failed, 0 flaky (469) | 466 passed, 12 skipped, 0 failed, 0 flaky (478, 15.5 minutes) |
+| By family | Chromium 159/4, Firefox 149/4, WebKit 149/4 | Chromium 162/4, Firefox 152/4, WebKit 152/4 |
+| Mobile Lighthouse, 6 routes x 3 runs | every assertion passed | every assertion passed |
+
+The nine added tests are the merge test on every engine and size; the reduced-motion
+section test also checks the complete graph. The source before the review's fixes
+passed the same matrix (466 passed, 12 skipped, 0 failed, 0 flaky, 14.4 minutes).
+Both ran against this checkout's own preview on port 4391.
+
+| Route | D-030 final (perf / LCP / CLS / TBT) | D-032 final |
+| --- | --- | --- |
+| `/` | 98 / 1.886s / 0 / 142ms | 98 / 1.887s / 0 / 128ms |
+| `/work/` | 99 / 2.017s | 99 / 2.019s |
+| `/work/testpulse/` | 99 / 2.021s | 99 / 2.024s |
+| `/work/caldiy/` | 99 / 2.025s | 99 / 2.105s |
+| `/work/llm-evaluation/` | 99 / 2.019s | 99 / 2.020s |
+| `/experience/` | 98 / 2.259s | 98 / 2.282s |
+
+Found while checking and not changed here: on desktop, opening any deep link
+(`/#open-source`, `/#approach`) shows another part of the page for about a second
+before it moves to the target. Production shows the top of the homepage first for
+`/#approach`; the build before this change showed the Cal.diy chapter. The page
+adds the pinned chapters' scroll space after the browser has scrolled to the
+anchor, and the jump back waits for the opening to release. It predates D-030.
+
+## Updated resume, D-031, and owner review of D-030: 2026-11-28
+
+The branch was renamed to `feat/open-source-section` and opened as
+[PR #8](https://github.com/Mohanad49/Portfolio/pull/8). The owner reviewed the
+Vercel preview of D-030 and approved the desktop and mobile versions on 2026-11-28.
+
+The owner then supplied an updated resume. `public/resume.pdf` is now that file,
+byte for byte (SHA-256 `c94d04d660dbd1630b76f5074f6d776439dc39197429ebf9f4280a2168d70f90`,
+191,228 bytes, two pages). Compared with the previous PDF, it adds an open-source
+contributions entry for TestNG and lists TestNG under test automation, with
+Allure Reports moved to the tools line; the employment figures are unchanged. The
+URL, the download name, and the response headers are unchanged, so no link on the
+site changed. Only the file and the checksum in `tests/portfolio.spec.ts` changed.
+
+| Check | Result |
+| --- | --- |
+| `astro check` | 0 errors, 0 warnings, 0 hints |
+| ESLint | clean |
+| Build | 20 pages; `dist/resume.pdf` has the new checksum |
+| Resume download and no-JavaScript resume tests, 3 engines x 3 sizes | 18 passed |
+
+The tests ran against this checkout's own preview on port 4391, which served
+the new checksum. The full matrix and the Windows job run on the PR. The response sets
+`Cache-Control: public, max-age=3600, must-revalidate`, so a browser that fetched
+the old PDF in the hour before a deploy can keep it until that hour ends. The
+Vercel preview of `363211d` served `/resume.pdf` with the same checksum, size,
+content type, and download name, read through the owner's signed-in session.
+
+Hosted CI on `363211d`, run 46090418593, passed `verify` (16m39s) and `windows`
+(14m17s). The Windows job's Edge and headed Firefox checks, which could not run
+on this Mac, now cover D-030 and D-031.
+
+## Merged open-source work on the homepage, D-030: local checkpoint, 2026-11-27
+
+A new section between Experience and Approach lists four merged pull requests.
+Nothing is pushed or deployed; production and `main` are unchanged. Base: `main` at
+`c533802` (`src` tree `3c07c36`, `tests` tree `d986474`), whose hosted run
+44548520045 passed `verify` and `windows`. Same machine as D-028 (Node 24.22.1,
+pnpm 11.17.0). The final results are for the source in `d440593`. Other work on the machine kept the load high: the one-minute
+average was 33 during the baseline matrix and about 7 at the start of the final
+one. Scripts, logs, and captures are in the ignored `.research/open-source/`.
+
+Baseline on the untouched source, then the change:
+
+| Check | Baseline | With the section |
+| --- | --- | --- |
+| `astro check` | 0 errors, 0 warnings, 0 hints | 0 errors, 0 warnings, 0 hints |
+| ESLint | clean | clean |
+| Build | 20 pages | 20 pages |
+| Playwright, 3 engines x 3 sizes | 448 passed, 12 skipped, 0 failed, 0 flaky (460) | 457 passed, 12 skipped, 0 failed, 0 flaky (469) |
+| Mobile Lighthouse, 6 routes x 3 runs | every assertion passed | every assertion passed |
+
+The build before the finish review's fixes also passed the full matrix (457
+passed, 12 skipped, 0 failed, 0 flaky, 15.2 minutes); the review's fixes changed
+only the section's layout and one line of its copy.
+
+Both matrices ran against this checkout's own preview on port 4391. The owner's
+checkout had a preview on 4173, which the config reuses outside CI, so it was not
+used. While the baseline ran, the new test sat in `tests/stage.spec.ts` for about
+a minute before it was set aside; no existing test changed.
+
+| Family | Baseline passed | Baseline skipped | Final passed | Final skipped | Failed | Flaky |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Chromium | 156 | 4 | 159 | 4 | 0 | 0 |
+| Firefox | 146 | 4 | 149 | 4 | 0 | 0 |
+| WebKit | 146 | 4 | 149 | 4 | 0 | 0 |
+
+The three extra passes per family are the new check at three sizes. The 12
+skips are the same established ones in both runs. Durations: 17.2 and 15.8
+minutes, two workers, zero retries.
+
+Mobile Lighthouse medians, thresholds unchanged:
+
+| Route | Baseline perf | Final perf | Baseline LCP | Final LCP | Baseline CLS | Final CLS | Baseline TBT | Final TBT |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| / | 98 | 98 | 1.959s | 1.886s | 0 | 0 | 140 ms | 142 ms |
+| /work/ | 99 | 99 | 1.974s | 2.017s | 0.0006 | 0.0006 | 10 ms | 21 ms |
+| /work/testpulse/ | 99 | 99 | 2.104s | 2.021s | 0 | 0 | 15 ms | 24 ms |
+| /work/caldiy/ | 100 | 99 | 1.657s | 2.025s | 0 | 0 | 12 ms | 25 ms |
+| /work/llm-evaluation/ | 99 | 99 | 1.968s | 2.019s | 0 | 0 | 22 ms | 34 ms |
+| /experience/ | 98 | 98 | 2.268s | 2.259s | 0 | 0 | 14 ms | 20 ms |
+
+Only the homepage changed; the other routes' differences are run-to-run spread
+on a shared machine.
+
+Placement and motion:
+
+- A layout probe recorded every chapter, pin, and anchor at 1440x1000, 1440x700,
+  1920x1080, 1024x768, 834x1112, 390x844, and 320x700, with the renderer chunk
+  blocked. Against the baseline: everything above the section is unchanged,
+  everything below it moved by exactly the section's height (732 pixels at
+  1440x1000, 1005 at 390x844), every pin has the same length, the same stages
+  hold, and the eleven stations keep their order. 0 differences in 209 checks.
+- From the same positions, the stage's chapter coordinate rests on the roles
+  station, where no object is in range, for the whole stretch in which the
+  section is in view. At 1440x1000 that rest grew from 138 to 870 pixels of
+  scrolling; Approach's object still arrives with Approach.
+- New check: the section lists exactly the four merged pull requests with their
+  URLs, sits between Experience and Approach, and leaves the station list as it
+  was. It fails on the base build and passes in all nine projects.
+- 320px with text at 200 percent: no overflow and no split heading word; the
+  widest word in the section's headings is 199 of 288 available pixels. Measured
+  once the body itself reported 32 pixels: in this Chromium the root takes the
+  new size at once but rem-sized text follows a frame later, so a reading taken
+  straight after the style is added still sees 16 pixels. The existing 200
+  percent checks read after one more round trip; whether that always covers the
+  frame was not examined here.
+- `/#open-source` lands with the section's top at the window's top at 1440x1000,
+  1440x700, and 390x844, and with reduced motion. Each new link is 44 pixels
+  tall, shows the two-pixel amber focus ring, and points at its pull request;
+  all four URLs return 200.
+- GPU captures (headless Chromium on Metal, one fresh page each) at 1440x1000,
+  834x1112, and 390x844 show the stage live with no object behind the section,
+  and Approach's object in the same place as before at the start of its hold.
+  Reduced-motion captures show the full section with the still.
+
+Impeccable's finish reviewer saw the before and after captures and returned
+four material fixes: put the list on the roles' right column with its top level
+with the title, step the claim down below 1024 pixels so the title leads, name
+the section in the homepage contract, and drop "and does not add to it" from the
+TestNG docs line. All four were applied, and the inline code moved to the body
+colour. On the recaptures it scored each fix resolved, found no regressions, and
+gave the disposition "ship". DESIGN.md is unchanged: an extension of a surface
+does not rewrite it. Its homepage order line now leaves the section out.
+
+Not verified here: the Windows job (branded Chrome and Edge, and the headed
+Firefox renderer check) runs only on the hosted runner. On this Mac, the Windows
+config's branded Chrome and headless Firefox projects passed on the final build
+(104 passed, 4 skipped, 0 failed, one worker); Edge is not installed here, and
+the headed renderer check was left to the runner. Real
+phones and tablets were not used; the sizes above are browser emulation.
+
 ## Release of the live stage, D-029: 2026-11-19
 
 Released on request once the hosted checks were green, after a recheck of the

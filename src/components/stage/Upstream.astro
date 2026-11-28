@@ -1,0 +1,26 @@
+---
+import Icon from '../Icon.astro';
+// Merged pull requests only; work still in review stays off the page until it merges.
+// Each line restates its pull request. Sources are listed in docs/evidence.md.
+const contributions = [
+  { project: 'TestNG', number: 3622, href: 'https://github.com/testng-team/testng/pull/3622', note: 'Package scans now match each class path entry through its canonical path.' },
+  { project: 'TestNG docs', number: 89, href: 'https://github.com/testng-team/testng-team.github.io/pull/89', note: 'The docs now say the property narrows the class path that TestNG scans.' },
+  { project: 'TestNG', number: 3605, href: 'https://github.com/testng-team/testng/pull/3605', note: 'The parallel data-provider test now checks that all 2,000 results arrive.' },
+  { project: 'Maestro', number: 3577, href: 'https://github.com/mobile-dev-inc/Maestro/pull/3577', note: 'Fixed a dead link in the docs.' },
+];
+---
+<section class="upstream" id="open-source" aria-labelledby="upstream-title">
+  <div class="upstream-copy">
+    <h2 class="upstream-title" id="upstream-title">Merged <em>upstream.</em></h2>
+    <p class="upstream-kind">Open-source contributions</p>
+    <h3 class="upstream-claim">A TestNG bug, open since 2014.</h3>
+    <p class="upstream-summary">Entries in <code>testng.test.classpath</code> such as <code>./out</code>, a symbolic link, or the absolute path of a <code>.jar</code> made TestNG’s package scans find no tests. I fixed the matching, covered it with 16 test cases that check exactly which tests ran, and corrected the official docs.</p>
+  </div>
+  <ul class="upstream-list" aria-label="Merged pull requests">
+    {contributions.map(item => <li>
+      <svg class="upstream-merge" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 42V21c0-5.5-3.5-9-8.75-9" /><circle cx="0.5" cy="12" r="3.75" /></svg>
+      <a class="upstream-link" href={item.href}><span>{item.project} <span class="upstream-number">#{item.number}</span></span><Icon name="external" /></a>
+      <p>{item.note}</p>
+    </li>)}
+  </ul>
+</section>

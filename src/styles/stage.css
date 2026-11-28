@@ -170,6 +170,30 @@ html:not(.is-staged) .career-record { padding-block: 0 clamp(3rem, 6vw, 6rem); }
 .career-points { display: grid; gap: .7rem; margin: 1.3rem 0 0; padding: 0; list-style: none; font-size: .95rem; line-height: 1.6; color: var(--body-copy); }
 .career-points li { padding-left: 1.4rem; background: linear-gradient(var(--color-amber), var(--color-amber)) 0 .75em / .7rem 1px no-repeat; }
 
+/* Upstream: merged open-source work between the roles and the approach. The stage holds no object
+   here, so the copy and its evidence share the width on the roles' columns, without a hold. */
+.upstream { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2%; align-items: start; padding: clamp(4rem, 8vw, 9rem) var(--page-gutter); }
+.upstream-copy { grid-column: 1 / span 6; }
+.upstream-title { font-size: clamp(2.1rem, 4.4vw, 5rem); font-weight: 700; line-height: 1.02; }
+.upstream-kind { margin-top: 1rem; color: var(--color-amber); }
+.upstream-claim { max-width: 16ch; margin-top: clamp(1.4rem, 2.4vw, 2.4rem); font-size: clamp(1.6rem, 2.7vw, 3rem); font-weight: 600; line-height: 1.08; }
+.upstream-summary { max-width: 46ch; margin-top: 1.2rem; font-size: 1.05rem; line-height: 1.75; color: var(--body-copy); }
+.upstream code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .92em; color: var(--body-copy); }
+.upstream-list { position: relative; grid-column: 7 / span 6; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+/* The upstream line: a rule down the list's left edge. Each pull request's branch rises from beside its
+   note and merges into it at the pull request's name. */
+.upstream-list::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--line); }
+.upstream-list li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); padding: .9rem 0 1.25rem; border-bottom: 1px solid var(--line); }
+.upstream-merge { grid-area: 1 / 1; align-self: center; width: 24px; height: 24px; overflow: visible; pointer-events: none; }
+.upstream-merge path { fill: none; stroke: var(--color-amber); stroke-width: 1.5; stroke-linecap: butt; }
+.upstream-merge circle { fill: var(--color-amber); }
+.upstream-link { grid-area: 1 / 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; transition: color .2s; }
+.upstream-number { color: var(--color-amber); font-variant-numeric: tabular-nums; }
+.upstream-link svg { flex: none; width: 1.1rem; height: 1.1rem; transition: transform .25s var(--ease-out); }
+.upstream-link:hover { color: var(--color-amber); }
+.upstream-link:hover svg { transform: translate(3px, -3px); }
+.upstream-list p { grid-area: 2 / 2; max-width: 46ch; margin-top: .2rem; font-size: .95rem; line-height: 1.6; color: var(--body-copy); }
+
 /* Method: the object returns under the lens; one step is in focus at a time. */
 .method { position: relative; z-index: 2; }
 .method-stage { position: relative; display: grid; align-items: center; padding: clamp(4rem, 7vw, 7.5rem) var(--page-gutter) clamp(4rem, 7vw, 7.5rem); }
@@ -267,6 +291,13 @@ html.is-staged .method-body { margin-top: .9rem; }
   .career-figures { font-size: clamp(1.1rem, 4.6vw, 1.9rem); }
   .career-company { font-size: clamp(1.4rem, 7.4vw, 3.2rem); }
   .method-step h3 { font-size: clamp(1.25rem, 5.6vw, 2.4rem); }
+  /* Upstream has no object window to leave: it reads straight down, the list beneath the copy. */
+  .upstream { grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; }
+  .upstream-copy, .upstream-list { grid-column: 1; }
+  .upstream-title { font-size: clamp(1.5rem, 8.4vw, 4rem); }
+  .upstream-claim { font-size: clamp(1.25rem, 5.6vw, 2.4rem); }
+  .upstream-summary { font-size: 1rem; }
+  .upstream-list li { grid-template-columns: 1.75rem minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   .hero-status div { grid-template-columns: 4rem 1fr; }

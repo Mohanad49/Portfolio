@@ -309,6 +309,75 @@ function setup({ motion, wide, fine }: { motion: boolean; wide: boolean; fine: b
   });
 
   slice(() => {
+  /* Upstream: no hold and no object. The title rises like the other chapter titles and the copy
+     follows. Then each pull request merges as it arrives: its branch draws up into the upstream line,
+     the merge point appears at its name, and its number lights. Rows that arrive together merge one
+     after another. Every row plays once and then rests complete; it undoes only as it leaves through
+     the bottom edge. The rows hold links, so they only travel.
+     A link to #open-source paints the section before this script runs, with no curtain. What is
+     already in view when the page is built stays as it was painted: the motion is for what arrives
+     by scrolling, and for coming back down. */
+  const upstream = one('.upstream');
+  if (upstream) {
+    const painted = (element: Element) => element.getBoundingClientRect().top < window.innerHeight;
+    const title = one('.upstream-title', upstream);
+    if (title) {
+      SplitText.create(title, {
+        type: 'lines', mask: 'lines', autoSplit: true,
+        onSplit: self => {
+          const rise = gsap.from(self.lines, { yPercent: 105, duration: 1, ease: 'expo.out', stagger: 0.09, scrollTrigger: { trigger: title, start: 'top 88%', toggleActions: 'play none none reverse' } });
+          if (painted(title)) rise.progress(1);
+          return rise;
+        },
+      });
+    }
+    const copy = gsap.from(all('.upstream-kind, .upstream-claim, .upstream-summary', upstream), {
+      opacity: 0, y: 34, duration: 0.9, ease: 'power3.out', stagger: 0.07,
+      scrollTrigger: { trigger: title ?? upstream, start: 'top 80%', toggleActions: 'play none none reverse' },
+    });
+    if (painted(title ?? upstream)) copy.progress(1);
+    const merges = new Map<Element, gsap.core.Timeline>();
+    // Like an Approach step that is not in focus, a number waits in the muted colour until it lights.
+    const muted = getComputedStyle(root).getPropertyValue('--color-muted').trim();
+    all('.upstream-list li', upstream).forEach(row => {
+      const merge = gsap.timeline({ paused: true });
+      merge.from(all(':scope > a, :scope > p', row), { y: 24, duration: 0.8, ease: 'power3.out' }, 0);
+      const branch = one('.upstream-merge path', row);
+      if (branch) merge.fromTo(branch, { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.5, ease: 'power2.inOut' }, 0.05);
+      const point = one('.upstream-merge circle', row);
+      // The merge point grows from its own centre, given in the drawing's units so no offset is left.
+      const centre = point ? `${point.getAttribute('cx')} ${point.getAttribute('cy')}` : '';
+      if (point) merge.fromTo(point, { scale: 0, svgOrigin: centre }, { scale: 1, svgOrigin: centre, duration: 0.4, ease: 'expo.out' }, 0.5);
+      const number = one('.upstream-number', row);
+      if (number && muted) merge.from(number, { color: muted, duration: 0.35, ease: 'none' }, 0.5);
+      if (painted(row)) merge.progress(1);
+      merges.set(row, merge);
+    });
+    const waiting = new Map<Element, gsap.core.Tween>();
+    disposers.push(() => waiting.forEach(call => call.kill()));
+    const arrive = (rows: Element[]) => {
+      rows.forEach((row, index) => {
+        const merge = merges.get(row);
+        if (!merge) return;
+        waiting.get(row)?.kill();
+        if (index > 0 && merge.progress() === 0) waiting.set(row, gsap.delayedCall(index * 0.16, () => { merge.play(); }));
+        else merge.play();
+      });
+    };
+    // A row merges as soon as all of it is on screen, so a pull request in full view never reads as unmerged.
+    ScrollTrigger.batch([...merges.keys()], { start: 'bottom bottom', onEnter: arrive, onEnterBack: arrive });
+    // A row is undone only once it has left through the bottom edge, so nothing in view is taken away,
+    // and a row that was painted complete merges again like the others when it next arrives.
+    merges.forEach((merge, row) => {
+      ScrollTrigger.create({ trigger: row, start: 'top bottom', onLeaveBack: () => { waiting.get(row)?.kill(); merge.pause(0); } });
+      // Tabbing scrolls a link only just into view, which can stop short of the line above.
+      listen(row, 'focusin', () => { waiting.get(row)?.kill(); merge.play(); });
+    });
+  }
+
+  });
+
+  slice(() => {
   /* Method: one step is in focus at a time while the lens inspects a different layer for each.
      Held, the scroll picks the step; in flow, each step's own position does. */
   const method = one('.method');
