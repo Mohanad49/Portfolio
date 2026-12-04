@@ -1,0 +1,58 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Icon from '../components/Icon.astro';
+import { merged, mergedMonth, noteParts } from '../data/open-source';
+// Every merged pull request, newest first. The homepage's Merged upstream section shows the few that
+// matter most and links here. The upstream line from that section runs down this list complete.
+---
+<PageLayout title="Open-source contributions | Mohanad Yehia" description={`All ${merged.length} of my merged open-source pull requests, to TestNG, its documentation, and Maestro, newest first. Each links to its pull request.`} motion>
+  <header class="pulls-heading">
+    <a class="back-link" href="/#open-source"><Icon class="back-icon" /> Home</a>
+    <h1>Merged <em>upstream.</em></h1>
+    <p class="page-lede">Pull requests I wrote for other projects that their maintainers merged, newest first. A pull request joins this list once it merges.</p>
+  </header>
+  <section class="pulls" aria-labelledby="pulls-title">
+    <h2 class="sr-only" id="pulls-title">{merged.length} merged pull requests</h2>
+    <ol class="pulls-list">
+      {merged.map(item => <li class="pull">
+        <svg class="pull-merge" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 42V21c0-5.5-3.5-9-8.75-9" /><circle cx="0.5" cy="12" r="3.75" /></svg>
+        <div class="pull-head">
+          <h3><a class="pull-link" href={item.href}><span>{item.project} <span class="pull-number">#{item.number}</span></span><Icon name="external" /></a></h3>
+          <p class="pull-month">Merged <time datetime={item.merged}>{mergedMonth(item)}</time></p>
+        </div>
+        <p class="pull-note">{noteParts(item.note).map(part => part.code ? <code>{part.text}</code> : part.text)}</p>
+      </li>)}
+    </ol>
+  </section>
+</PageLayout>
+<style>
+  .pulls-heading { padding: calc(var(--chrome-h) + clamp(1.5rem, 3.5vw, 4rem)) var(--page-gutter) clamp(3rem, 5vw, 5.5rem); }
+  h1 { margin-top: clamp(1.5rem, 2.4vw, 2.5rem); font-size: clamp(2.8rem, 6.6vw, 7.75rem); font-weight: 700; line-height: .98; }
+  h1 em { font-size: 1.05em; }
+  .pulls { padding: 0 var(--page-gutter) clamp(4rem, 8vw, 9rem); }
+  .pulls-list { position: relative; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  /* The upstream line from the homepage, complete: a rule down the list's left edge, and each pull
+     request's branch merged into it at its name. */
+  .pulls-list::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--line); }
+  .pull { display: grid; grid-template-columns: 2rem minmax(0, 5fr) minmax(1.5rem, .5fr) minmax(0, 6fr); align-items: start; padding-block: clamp(1.4rem, 2.4vw, 2.4rem); border-bottom: 1px solid var(--line); }
+  .pull-merge { grid-area: 1 / 1; margin-top: 10px; width: 24px; height: 24px; overflow: visible; pointer-events: none; }
+  .pull-merge path { fill: none; stroke: var(--color-amber); stroke-width: 1.5; stroke-linecap: butt; }
+  .pull-merge circle { fill: var(--color-amber); }
+  .pull-head { grid-area: 1 / 2; min-width: 0; }
+  h3 { font-size: clamp(1.5rem, 2.5vw, 2.75rem); font-weight: 600; line-height: 1.06; }
+  .pull-link { display: inline-flex; align-items: center; gap: .8rem; min-height: 44px; transition: color .2s; }
+  .pull-number { color: var(--color-amber); font-variant-numeric: tabular-nums; }
+  .pull-link svg { flex: none; width: .7em; height: .7em; transition: transform .25s var(--ease-out); }
+  .pull-link:hover { color: var(--color-amber); }
+  .pull-link:hover svg { transform: translate(3px, -3px); }
+  .pull-month { margin-top: .35rem; font-size: .9rem; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+  .pull-note { grid-area: 1 / 4; max-width: 52ch; padding-top: .55rem; font-size: 1.05rem; line-height: 1.7; color: var(--body-copy); }
+  code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .92em; }
+  @media (max-width: 760px) {
+    h1 { font-size: clamp(1.75rem, 10vw, 4.4rem); }
+    .pull { grid-template-columns: 1.75rem minmax(0, 1fr); row-gap: .6rem; }
+    .pull-merge { margin-top: 6px; }
+    .pull-note { grid-area: 2 / 2; padding-top: 0; font-size: 1rem; }
+    h3 { font-size: clamp(1.25rem, 5.6vw, 2rem); }
+  }
+</style>
