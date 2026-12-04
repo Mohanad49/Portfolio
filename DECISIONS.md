@@ -496,3 +496,26 @@ locked branch `backup/production-2026-11-28`, and its Vercel deployment stays
 available for recovery. The desktop deep-link detour stays as it is for now. The
 release, its live checks, and the recovery steps are in [release and
 recovery](docs/release.md) and [verification](docs/verification.md).
+
+## D-034: Feature three pull requests and list the rest on their own page
+
+Seven of my pull requests have merged now, six of them to TestNG, and the
+homepage section was turning into a long list. The homepage keeps the section,
+its title, and the TestNG story from 2014, and shows only the three pull
+requests that matter most: the class path fix for that bug (#3622), the report
+total that stopped adding up parallel tests (#3637), and the Windows follow-up
+that made TestNG's Windows CI pass again (#3638). A quiet link under them opens
+the full list.
+
+The full list is a reading page at `/open-source`, like the work archive: the
+same chrome, page title, closing, and ruled rows, with the upstream line from
+the homepage running down the rows, already merged. Each row gives the project,
+the pull request number with its link, one line on what changed, and the month
+it merged, newest first by the time GitHub recorded the merge. It has no
+artwork of its own, because new artwork needs concepts and my selection first,
+and no navigation entry, like the section it extends.
+
+Both read from one list, `src/data/open-source.ts`, so a pull request that
+merges is added once and the homepage count follows. Pull requests still in
+review stay off the site. Every line traces to its pull request; the sources
+are in [evidence](docs/evidence.md).

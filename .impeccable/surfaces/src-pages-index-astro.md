@@ -112,7 +112,9 @@ merged open-source pull requests between the roles and the method, is not a
 station: it reads over the running stage while the story rests at the roles
 station with no object in range, and it holds nothing. Its motion is a merge
 graph (D-032): as each pull request arrives, its branch draws up into a rule down
-the list's left edge, the merge point appears, and its number lights.
+the list's left edge, the merge point appears, and its number lights. Since D-034
+it shows the three featured pull requests and a quiet link to /open-source, which
+lists every merged one from the same data.
 
 MOTION: Wide screens pin the layers sentence, each project, the career figures,
 and the method while the whole stage fits; otherwise chapters flow. Career: the
