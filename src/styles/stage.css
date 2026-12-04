@@ -179,7 +179,8 @@ html:not(.is-staged) .career-record { padding-block: 0 clamp(3rem, 6vw, 6rem); }
 .upstream-claim { max-width: 16ch; margin-top: clamp(1.4rem, 2.4vw, 2.4rem); font-size: clamp(1.6rem, 2.7vw, 3rem); font-weight: 600; line-height: 1.08; }
 .upstream-summary { max-width: 46ch; margin-top: 1.2rem; font-size: 1.05rem; line-height: 1.75; color: var(--body-copy); }
 .upstream code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .92em; color: var(--body-copy); }
-.upstream-list { position: relative; grid-column: 7 / span 6; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.upstream-pulls { grid-column: 7 / span 6; }
+.upstream-list { position: relative; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 /* The upstream line: a rule down the list's left edge. Each pull request's branch rises from beside its
    note and merges into it at the pull request's name. */
 .upstream-list::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--line); }
@@ -193,6 +194,8 @@ html:not(.is-staged) .career-record { padding-block: 0 clamp(3rem, 6vw, 6rem); }
 .upstream-link:hover { color: var(--color-amber); }
 .upstream-link:hover svg { transform: translate(3px, -3px); }
 .upstream-list p { grid-area: 2 / 2; max-width: 46ch; margin-top: .2rem; font-size: .95rem; line-height: 1.6; color: var(--body-copy); }
+/* The way to the full list: quiet, under the rows, aligned with their text. */
+.upstream-more { margin-top: 1.75rem; padding-left: 2rem; }
 
 /* Method: the object returns under the lens; one step is in focus at a time. */
 .method { position: relative; z-index: 2; }
@@ -293,11 +296,12 @@ html.is-staged .method-body { margin-top: .9rem; }
   .method-step h3 { font-size: clamp(1.25rem, 5.6vw, 2.4rem); }
   /* Upstream has no object window to leave: it reads straight down, the list beneath the copy. */
   .upstream { grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; }
-  .upstream-copy, .upstream-list { grid-column: 1; }
+  .upstream-copy, .upstream-pulls { grid-column: 1; }
   .upstream-title { font-size: clamp(1.5rem, 8.4vw, 4rem); }
   .upstream-claim { font-size: clamp(1.25rem, 5.6vw, 2.4rem); }
   .upstream-summary { font-size: 1rem; }
   .upstream-list li { grid-template-columns: 1.75rem minmax(0, 1fr); }
+  .upstream-more { padding-left: 1.75rem; }
 }
 @media (max-width: 600px) {
   .hero-status div { grid-template-columns: 4rem 1fr; }

@@ -1,5 +1,55 @@
 # Verification record
 
+## Open-source page, D-034: 2026-12-04
+
+The homepage section shows three featured pull requests and links to the new
+`/open-source` page, which lists all seven merged pull requests from the same data.
+The baseline is `066b563` (origin/main); the change is on `feat/open-source-page`.
+Both ran against this worktree's own preview on port 4391, on this Mac.
+
+| Check | Baseline `066b563` | Change |
+| --- | --- | --- |
+| `astro check` | 0 errors, 0 warnings, 0 hints | 0 errors, 0 warnings, 0 hints |
+| ESLint | clean | clean |
+| Build | 20 pages | 21 pages |
+| Playwright, 3 engines x 3 sizes | 465 passed, 12 skipped, 1 failed (478, 18.2 minutes) | 475 passed, 12 skipped, 0 failed (487) |
+| Mobile Lighthouse, routes x 3 runs | every assertion passed (6 routes) | every assertion passed (7 routes) |
+
+- The baseline failure was "Back to top, the name, and the navigation land on their
+  targets in a 700px tall window" on desktop Chromium: after Back to top the headline
+  stayed out of view. The source was untouched, and the same test failed once on the
+  hosted Windows job after the v2.1.0 merge. It passed in the run on the change.
+- The change's first full run was 466 passed, 12 skipped, 9 failed (15.0 minutes).
+  All nine failures were the new page test on every engine and size: its locator for
+  the back link, `name: 'Home'`, also matched the brand link "Mohanad Yehia, home".
+  With `exact: true` the test passed on all nine projects. Nothing else changed, so
+  the other results stand.
+- The nine added tests are the new page test on every engine and size. The page
+  joined every route-wide check (contact links, overflow, no-JavaScript, axe with
+  and without motion, 200% text at 320px, the shared type and ground).
+- The baseline Lighthouse run first failed because the config already listed
+  `/open-source/`, which the baseline build does not have. It was rerun with the
+  configuration from `066b563`.
+
+| Route | Baseline (perf / LCP / CLS / TBT) | Change |
+| --- | --- | --- |
+| `/` | 99 / 1.882s / 0 / 105ms | 99 / 1.884s / 0 / 80ms |
+| `/work/` | 99 / 2.014s / 0.0006 | 99 / 2.019s / 0.0006 |
+| `/work/testpulse/` | 99 / 2.108s | 99 / 2.024s |
+| `/work/caldiy/` | 99 / 1.971s | 99 / 1.970s |
+| `/work/llm-evaluation/` | 99 / 1.803s | 99 / 1.968s |
+| `/open-source/` | none | 100 / 1.667s / 0.0006 / 0ms |
+| `/experience/` | 98 / 2.274s | 98 / 2.242s |
+
+Captures with motion, on this Mac's GPU, one fresh page per sequence, at 390x844,
+834x1112, and 1440x900: the cold first visit of `/open-source` and of the homepage,
+the list rows travelling in and at rest, the homepage rows merging one after another
+and lit, and the quiet link landing on the full list. No page errors or console
+errors at any size. Reduced-motion full-page captures of the page and the section at
+the same widths. The Impeccable finish review returned "ship" with no material
+fixes. It noted that the page repeats the page-title sizes from `page.css` instead of
+sharing them; that is left as it is.
+
 ## Release v2.1.0 live checks, 2026-11-28
 
 PR 8 merged at its verified head `f15d4ef` as `a3a0a43`; both commits have the

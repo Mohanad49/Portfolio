@@ -82,16 +82,36 @@ local copy verification. Public copy links to the retained source commits.
 
 ## Merged open-source pull requests
 
-Checked on 2026-11-27 through the GitHub API. Each is merged and authored by
-Mohanad49. Pull requests still in review are left out until they merge.
+Checked on 2026-12-04 through the GitHub API. Each is merged and authored by
+Mohanad49. Pull requests still in review are left out until they merge. The site
+reads them from one list, `src/data/open-source.ts`: the `/open-source` page shows
+all of them, newest first by merge time, and the homepage shows the three marked
+as featured.
 
-| Pull request | Merged (UTC) | Homepage line |
-| --- | --- | --- |
-| [testng-team/testng#3622](https://github.com/testng-team/testng/pull/3622) | 2026-11-25 | Package scans match each class path entry through its canonical path |
-| [testng-team/testng-team.github.io#89](https://github.com/testng-team/testng-team.github.io/pull/89) | 2026-11-25 | The docs say the property narrows the class path that TestNG scans |
-| [testng-team/testng#3605](https://github.com/testng-team/testng/pull/3605) | 2026-11-24 | The parallel data-provider test checks that all 2,000 results arrive |
-| [mobile-dev-inc/Maestro#3577](https://github.com/mobile-dev-inc/Maestro/pull/3577) | 2026-09-14 | A dead link in the docs is fixed |
+| Pull request | Merged (UTC) | Homepage | Line on the site |
+| --- | --- | --- | --- |
+| [testng-team/testng#3637](https://github.com/testng-team/testng/pull/3637) | 2026-11-30 10:52 | 2nd | The HTML report's total running time no longer adds up tests that ran in parallel; fixes issue #1423, open since 2017 |
+| [testng-team/testng#3638](https://github.com/testng-team/testng/pull/3638) | 2026-11-30 10:50 | 3rd | Class path entries reached through a symbolic link now match on Windows too, which turned TestNG's Windows CI green again |
+| [testng-team/testng#3636](https://github.com/testng-team/testng/pull/3636) | 2026-11-28 17:02 | | The parallel data-provider test now runs on all three thread-pool modes; fixes issue #3623 |
+| [testng-team/testng-team.github.io#89](https://github.com/testng-team/testng-team.github.io/pull/89) | 2026-11-25 13:36 | | The docs say what `testng.test.classpath` does: it narrows the class path that TestNG scans |
+| [testng-team/testng#3622](https://github.com/testng-team/testng/pull/3622) | 2026-11-25 13:31 | 1st | Package scans match each class path entry through its canonical path, for a bug reported in 2014 (issue #573) |
+| [testng-team/testng#3605](https://github.com/testng-team/testng/pull/3605) | 2026-11-24 08:11 | | The parallel data-provider test checks that all 2,000 results arrive |
+| [mobile-dev-inc/Maestro#3577](https://github.com/mobile-dev-inc/Maestro/pull/3577) | 2026-09-14 09:54 | | A dead link in the docs is fixed |
 
+- #3637 says "Fixes #1423", and GitHub lists #1423 as closed by it. #1423 was
+  opened on 2017-05-01. The PR changes only the total in the report's Times panel:
+  overlapping time counts once, and gaps in which no test ran are not counted, so
+  the site does not call the total the elapsed time.
+- #3638 says the Windows jobs on master failed after #3622 because one row of its
+  test (an entry through a symbolic link) ran no tests on JDKs before 24. On the
+  #3622 merge, [run 45624436685](https://github.com/testng-team/testng/actions/runs/45624436685)
+  failed its JDK 21 Windows job. On the #3638 merge,
+  [run 46403764459](https://github.com/testng-team/testng/actions/runs/46403764459)
+  passed all four Windows jobs. A later Windows failure on master (2026-12-01) was
+  a JDK download checksum, not a test.
+- #3636 says "Closes #3623", a maintainer's issue. It changes a test only.
+- #3605 is listed as closing issue #3482, but it changes a test only, so the site
+  claims only what the test now checks.
 - [Issue testng-team/testng#573](https://github.com/testng-team/testng/issues/573)
   was opened on 2014-11-21 and closed by a maintainer on 2026-11-25, after #3622
   and docs #89 merged. #3622 says "Refs #573" and leaves step 6 of the issue
