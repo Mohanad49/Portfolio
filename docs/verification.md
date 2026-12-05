@@ -1,5 +1,15 @@
 # Verification record
 
+## Updated resume, D-035: 2026-12-05
+
+`public/resume.pdf` is replaced with the resume the owner supplied on 2026-12-04
+(191,234 bytes, SHA-256 `323ef3325abbc1a57c84686b36d00b77e4262aebfe76bb0bfac5edf0f367f1e2`).
+The built `dist/resume.pdf` and the file the local preview serves have the same
+digest. Type check and lint are clean, the build has 21 pages, and the 27 resume
+tests on every engine and size pass (exact bytes and type, the download name from
+the hero link, and the homepage without JavaScript). Nothing else in the site
+changed, so the D-034 results below stand for the rest.
+
 ## Open-source page, D-034: 2026-12-04
 
 The homepage section shows three featured pull requests and links to the new

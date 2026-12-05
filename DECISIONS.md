@@ -519,3 +519,11 @@ Both read from one list, `src/data/open-source.ts`, so a pull request that
 merges is added once and the homepage count follows. Pull requests still in
 review stay off the site. Every line traces to its pull request; the sources
 are in [evidence](docs/evidence.md).
+
+## D-035: Publish my resume with the report fix
+
+My resume's TestNG entry now also names the HTML report fix for #1423. The site
+serves the new PDF at the same address, `/resume.pdf`, with the same download
+name, so every Resume link gets it. Nothing else in the resume changed. The test
+that pins the file's checksum expects the new file, and the
+[evidence](docs/evidence.md) records it.

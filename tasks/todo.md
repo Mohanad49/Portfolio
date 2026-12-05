@@ -215,4 +215,5 @@ are linked from PR 5 and the shared verification record.
 - [x] Rerun every check and compare with the baseline.
 - [x] Captures at phone, tablet, and desktop: cold first visit, scroll motion, reduced motion.
 - [x] Finish review of the two surfaces: "ship", no material fixes.
-- [ ] Owner review before anything is pushed.
+- [x] Owner review: the owner checked the preview on 2026-12-05 and asked for the updated resume, then a merge once green.
+- [x] D-035: publish the updated resume at `/resume.pdf` and pin its new checksum.

@@ -31,10 +31,13 @@ local copy verification. Public copy links to the retained source commits.
   supplied resume. Do not generalize 85% to the complete platform or mobile app.
   The owner explicitly confirmed the updated case and defect totals on 2026-10-23.
   The local DOCX and PDF already contain those totals. The published PDF is an exact
-  copy of the resume the owner supplied on 2026-11-28, SHA-256
-  c94d04d660dbd1630b76f5074f6d776439dc39197429ebf9f4280a2168d70f90. That version
-  adds an open-source contributions entry for TestNG and lists TestNG under test
-  automation; its employment figures are the ones above.
+  copy of the resume the owner supplied on 2026-12-04, SHA-256
+  323ef3325abbc1a57c84686b36d00b77e4262aebfe76bb0bfac5edf0f367f1e2 (191,234 bytes).
+  It differs from the 2026-11-28 version (SHA-256
+  c94d04d660dbd1630b76f5074f6d776439dc39197429ebf9f4280a2168d70f90) only in its
+  TestNG open-source entry, which now also names the #1423 report fix. Its
+  employment figures are the ones above. The resume is the owner's own document and
+  says it fixed #573; the site's pages keep the narrower wording recorded below.
 - Atos: 90+ cases across 25 user stories; internship and PDPC project involvement
   retain their stated role and dates. Do not imply sole ownership of the programme.
 - Employer art is conceptual. Internal screenshots, production data, and private

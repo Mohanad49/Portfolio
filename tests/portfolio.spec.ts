@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { bring, released, withoutStage } from './support';
 
 const routes = ['/', '/work', '/work/testpulse', '/work/caldiy', '/work/llm-evaluation', '/open-source'];
-const resumeDigest = 'c94d04d660dbd1630b76f5074f6d776439dc39197429ebf9f4280a2168d70f90';
+const resumeDigest = '323ef3325abbc1a57c84686b36d00b77e4262aebfe76bb0bfac5edf0f367f1e2';
 
 // The stage has its own tests in stage.spec.ts.
 test.beforeEach(async ({ page }) => { await withoutStage(page); });
