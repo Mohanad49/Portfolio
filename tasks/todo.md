@@ -217,3 +217,11 @@ are linked from PR 5 and the shared verification record.
 - [x] Finish review of the two surfaces: "ship", no material fixes.
 - [x] Owner review: the owner checked the preview on 2026-12-05 and asked for the updated resume, then a merge once green.
 - [x] D-035: publish the updated resume at `/resume.pdf` and pin its new checksum.
+
+## Release v2.2.0, D-036, 2026-12-05
+
+- [x] Merge PR #10 at its verified head once `verify`, `windows`, and `Vercel` passed; production deployed.
+- [x] Save the replaced version on the locked branch `backup/production-2026-12-05`.
+- [x] Live checks: files against a local build, routes, redirects, headers, the new page, the homepage's three, resume bytes, and the full suite against the live site.
+- [x] Tag `qa-portfolio-v2.2.0` and publish its GitHub release.
+- [x] Record the release in `docs/release.md`, `docs/verification.md`, and D-036.

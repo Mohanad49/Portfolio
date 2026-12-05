@@ -527,3 +527,12 @@ serves the new PDF at the same address, `/resume.pdf`, with the same download
 name, so every Resume link gets it. Nothing else in the resume changed. The test
 that pins the file's checksum expects the new file, and the
 [evidence](docs/evidence.md) records it.
+
+## D-036: Release the open-source page
+
+On 2026-12-05 I reviewed the hosted preview, asked for my updated resume, and
+released the change once the hosted checks passed. The version it replaced,
+`qa-portfolio-v2.1.0` with its later records commit `066b563`, is saved on the
+locked branch `backup/production-2026-12-05`, and its Vercel deployment stays
+available for recovery. The release, its live checks, and the recovery steps are
+in [release and recovery](docs/release.md) and [verification](docs/verification.md).
