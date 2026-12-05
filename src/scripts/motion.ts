@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Motion for the reading pages: the archive and the case studies. The homepage has its own script.
+// Motion for the reading pages: the archive, the case studies, and the open-source list. The homepage has its own script.
 
 // Things arrive as their slot enters the window, so a waiting element never leaves a hole in text
 // the reader can already see. Offsets stay small because the trigger measures the moved position.
@@ -68,7 +68,7 @@ export function initMotion() {
 
       for (const rule of document.querySelectorAll('.evidence-rule')) once(rule, { scaleX: 0, duration: 1.15 });
       for (const row of document.querySelectorAll('.judge-results > div, .strategy-list > div')) once(row, { y: 32, opacity: 0 });
-      for (const row of document.querySelectorAll('.case-index-link, .framework-item')) once(row, { y: 44 });
+      for (const row of document.querySelectorAll('.case-index-link, .framework-item, .pull')) once(row, { y: 44 });
       for (const next of document.querySelectorAll('.next-case > a')) once(next, { x: -36 });
 
       const progress = document.querySelector('.reading-progress');

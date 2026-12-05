@@ -205,3 +205,15 @@ are linked from PR 5 and the shared verification record.
 - [x] Tag `qa-portfolio-v2.1.0` and publish its GitHub release.
 - [x] Record the release in `docs/release.md`, `docs/verification.md`, and D-033.
 - [ ] The desktop deep-link detour stays as it is for now, by the owner's decision.
+
+## Open-source page, D-034, 2026-12-04
+
+- [x] Verify all seven merged pull requests, their merge times, and the issues they name on GitHub.
+- [x] Baseline on the untouched source: check, lint, build, full matrix, mobile Lighthouse.
+- [x] One list for both surfaces; the homepage shows #3622, #3637, and #3638 and links to the rest.
+- [x] Add `/open-source` with every merged pull request, newest first; sitemap, Lighthouse, and route checks include it.
+- [x] Rerun every check and compare with the baseline.
+- [x] Captures at phone, tablet, and desktop: cold first visit, scroll motion, reduced motion.
+- [x] Finish review of the two surfaces: "ship", no material fixes.
+- [x] Owner review: the owner checked the preview on 2026-12-05 and asked for the updated resume, then a merge once green.
+- [x] D-035: publish the updated resume at `/resume.pdf` and pin its new checksum.

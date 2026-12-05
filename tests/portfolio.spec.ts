@@ -3,8 +3,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { createHash } from 'node:crypto';
 import { bring, released, withoutStage } from './support';
 
-const routes = ['/', '/work', '/work/testpulse', '/work/caldiy', '/work/llm-evaluation'];
-const resumeDigest = 'c94d04d660dbd1630b76f5074f6d776439dc39197429ebf9f4280a2168d70f90';
+const routes = ['/', '/work', '/work/testpulse', '/work/caldiy', '/work/llm-evaluation', '/open-source'];
+const resumeDigest = '323ef3325abbc1a57c84686b36d00b77e4262aebfe76bb0bfac5edf0f367f1e2';
 
 // The stage has its own tests in stage.spec.ts.
 test.beforeEach(async ({ page }) => { await withoutStage(page); });
@@ -63,7 +63,7 @@ test('the archive, case studies, and not-found page share the homepage chrome, v
     const read = (selector: string) => { const style = getComputedStyle(document.querySelector(selector)!); return { family: style.fontFamily, weight: style.fontWeight, color: style.color }; };
     return { title: read('h1'), voice: read('h1 em'), brand: read('.chrome-brand'), closing: read('.closing-title'), ground: getComputedStyle(document.body).backgroundColor };
   });
-  for (const route of ['/work', '/work/testpulse', '/work/caldiy', '/work/llm-evaluation', '/404']) {
+  for (const route of ['/work', '/work/testpulse', '/work/caldiy', '/work/llm-evaluation', '/open-source', '/404']) {
     await page.goto(route);
     const seen = await page.evaluate(() => {
       const read = (selector: string) => { const element = document.querySelector(selector); if (!element) return null; const style = getComputedStyle(element); return { family: style.fontFamily, weight: style.fontWeight, color: style.color }; };
@@ -157,6 +157,42 @@ test('keyboard navigation exposes a visible skip link and focus ring', async ({ 
   expect(await page.locator(':focus').evaluate(element => getComputedStyle(element).outlineStyle)).toBe('solid');
 });
 
+test('the open-source page lists every merged pull request, newest first, and the homepage features three of them', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/open-source');
+  await expect(page).toHaveTitle('Open-source contributions | Mohanad Yehia');
+  await expect(page.locator('h1')).toHaveText('Merged upstream.');
+  await expect(page.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('href', '/#open-source');
+  // Merged pull requests only, each linking to its own source, with the month it merged.
+  const rows = page.locator('.pulls-list > li');
+  await expect(rows.getByRole('heading', { level: 3 })).toHaveText(['TestNG #3637', 'TestNG #3638', 'TestNG #3636', 'TestNG docs #89', 'TestNG #3622', 'TestNG #3605', 'Maestro #3577']);
+  const pulls = await rows.evaluateAll(items => items.map(item => ({ href: item.querySelector('a')?.getAttribute('href'), merged: item.querySelector('time')?.getAttribute('datetime') ?? '' })));
+  expect(pulls.map(pull => pull.href)).toEqual([
+    'https://github.com/testng-team/testng/pull/3637',
+    'https://github.com/testng-team/testng/pull/3638',
+    'https://github.com/testng-team/testng/pull/3636',
+    'https://github.com/testng-team/testng-team.github.io/pull/89',
+    'https://github.com/testng-team/testng/pull/3622',
+    'https://github.com/testng-team/testng/pull/3605',
+    'https://github.com/mobile-dev-inc/Maestro/pull/3577',
+  ]);
+  const merged = pulls.map(pull => Date.parse(pull.merged));
+  expect(merged.every(time => Number.isFinite(time))).toBe(true);
+  expect(merged).toEqual([...merged].sort((a, b) => b - a));
+  await expect(rows.locator('.pull-month')).toHaveText([...Array(6).fill('Merged Nov 2026'), 'Merged Sep 2026']);
+  // The upstream line is drawing, so assistive technology never meets it.
+  for (const graph of await rows.locator('.pull-merge').all()) await expect(graph).toHaveAttribute('aria-hidden', 'true');
+  // The homepage features three of the same pull requests, and its link to this page counts all of them.
+  await page.goto('/');
+  const section = page.locator('#open-source');
+  const featured = await section.getByRole('list', { name: 'Merged pull requests' }).getByRole('link').evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')));
+  expect(featured).toHaveLength(3);
+  for (const href of featured) expect(pulls.map(pull => pull.href)).toContain(href);
+  await section.getByRole('link', { name: 'All 7 merged pull requests' }).click();
+  await expect(page).toHaveURL(/\/open-source\/?$/);
+  await expect(page.locator('h1')).toHaveText('Merged upstream.');
+});
+
 test('all routes retain their content without JavaScript', async ({ browser, baseURL }, testInfo) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: testInfo.project.use.viewport, baseURL });
   const page = await context.newPage();
@@ -210,7 +246,7 @@ test('motion-enabled routes keep waiting reveals and source links accessible', a
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     await testInfo.attach(`axe-motion-${route.replaceAll('/', '-') || 'home'}`, { body: JSON.stringify(results, null, 2), contentType: 'application/json' });
     expect(results.violations.filter(item => item.impact === 'serious' || item.impact === 'critical')).toEqual([]);
-    expect(await page.locator('.framework-item, .case-index-link, .next-case > a, .project-links, .closing-email, .closing-links').evaluateAll(elements => elements.every(element => {
+    expect(await page.locator('.framework-item, .case-index-link, .pull, .next-case > a, .project-links, .closing-email, .closing-links').evaluateAll(elements => elements.every(element => {
       const style = getComputedStyle(element);
       return style.opacity === '1' && style.clipPath === 'none';
     }))).toBe(true);

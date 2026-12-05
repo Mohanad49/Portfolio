@@ -59,13 +59,14 @@ test('merged open-source work sits between Experience and Approach and leaves th
   await expect(section.getByRole('heading', { level: 2 })).toHaveText('Merged upstream.');
   // Merged pull requests only, each linking to its own source.
   const links = section.getByRole('list', { name: 'Merged pull requests' }).getByRole('link');
-  await expect(links).toHaveText(['TestNG #3622', 'TestNG docs #89', 'TestNG #3605', 'Maestro #3577']);
+  await expect(links).toHaveText(['TestNG #3622', 'TestNG #3637', 'TestNG #3638']);
   expect(await links.evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')))).toEqual([
     'https://github.com/testng-team/testng/pull/3622',
-    'https://github.com/testng-team/testng-team.github.io/pull/89',
-    'https://github.com/testng-team/testng/pull/3605',
-    'https://github.com/mobile-dev-inc/Maestro/pull/3577',
+    'https://github.com/testng-team/testng/pull/3637',
+    'https://github.com/testng-team/testng/pull/3638',
   ]);
+  // The rest are one quiet link away.
+  await expect(section.getByRole('link', { name: 'All 7 merged pull requests' })).toHaveAttribute('href', '/open-source');
   // The stage maps chapters by document order, so the section must not become a station of its own.
   expect(await page.evaluate(() => {
     const experience = document.getElementById('experience');
@@ -76,9 +77,9 @@ test('merged open-source work sits between Experience and Approach and leaves th
   })).toEqual({ order: true, stations: ['hero', 'layers', 'testpulse', 'caldiy', 'llm', 'archive', 'career', 'roles', 'method', 'profile', 'closing'] });
   // Without motion the merge graph is complete from the start. It is drawing, so assistive technology never meets it.
   const graphs = section.locator('.upstream-merge');
-  await expect(graphs).toHaveCount(4);
+  await expect(graphs).toHaveCount(3);
   for (const graph of await graphs.all()) await expect(graph).toHaveAttribute('aria-hidden', 'true');
-  expect(await mergeState(section)).toEqual(['merged', 'merged', 'merged', 'merged']);
+  expect(await mergeState(section)).toEqual(['merged', 'merged', 'merged']);
 });
 
 test('each merged pull request merges into the upstream line as it arrives, and undoes only out of view', async ({ page }) => {
@@ -88,18 +89,18 @@ test('each merged pull request merges into the upstream line as it arrives, and 
   await expect(page.locator('html')).not.toHaveClass(/is-preparing/, { timeout: 8_000 });
   const section = page.locator('#open-source');
   // Built from the top of the page, every row waits below the fold.
-  await expect.poll(() => mergeState(section)).toEqual(['waiting', 'waiting', 'waiting', 'waiting']);
+  await expect.poll(() => mergeState(section)).toEqual(['waiting', 'waiting', 'waiting']);
   const rows = section.locator('.upstream-list li');
   for (const row of await rows.all()) await bring(row);
   // Each row plays once it is in view, then rests complete while the next ones arrive.
-  await expect.poll(() => mergeState(section), { timeout: 8_000 }).toEqual(['merged', 'merged', 'merged', 'merged']);
+  await expect.poll(() => mergeState(section), { timeout: 8_000 }).toEqual(['merged', 'merged', 'merged']);
   // Leaving through the bottom edge undoes them, and the way back down merges them again.
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await settled(page);
-  await expect.poll(() => mergeState(section)).toEqual(['waiting', 'waiting', 'waiting', 'waiting']);
+  await expect.poll(() => mergeState(section)).toEqual(['waiting', 'waiting', 'waiting']);
   // Tabbing to a row merges it, even where the browser scrolls the link only just into view.
   await rows.last().getByRole('link').focus();
-  await expect.poll(async () => (await mergeState(section))[3], { timeout: 8_000 }).toBe('merged');
+  await expect.poll(async () => (await mergeState(section))[2], { timeout: 8_000 }).toBe('merged');
   await bring(rows.first());
   await expect.poll(async () => (await mergeState(section))[0], { timeout: 8_000 }).toBe('merged');
 });

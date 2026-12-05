@@ -1,0 +1,41 @@
+// My merged pull requests to other projects: the one list behind the homepage's Merged upstream
+// section and the /open-source page. Merged only; a pull request still in review joins once it merges.
+// Each note restates its pull request, and the sources are listed in docs/evidence.md.
+// A note may mark code with backticks.
+
+export interface PullRequest {
+  project: string;
+  number: number;
+  href: string;
+  note: string;
+  /** When GitHub recorded the merge, in UTC. */
+  merged: string;
+  /** Its place on the homepage, which shows only these. */
+  featured?: number;
+}
+
+const pullRequests: PullRequest[] = [
+  { project: 'TestNG', number: 3637, href: 'https://github.com/testng-team/testng/pull/3637', merged: '2026-11-30T10:52:08Z', featured: 2, note: 'The HTML report’s total running time no longer adds up tests that ran in parallel. Fixes issue #1423, open since 2017.' },
+  { project: 'TestNG', number: 3638, href: 'https://github.com/testng-team/testng/pull/3638', merged: '2026-11-30T10:50:39Z', featured: 3, note: 'Class path entries reached through a symbolic link now match on Windows too, which turned TestNG’s Windows CI green again.' },
+  { project: 'TestNG', number: 3636, href: 'https://github.com/testng-team/testng/pull/3636', merged: '2026-11-28T17:02:13Z', note: 'The parallel data-provider test now runs on all three thread-pool modes. Fixes issue #3623.' },
+  { project: 'TestNG docs', number: 89, href: 'https://github.com/testng-team/testng-team.github.io/pull/89', merged: '2026-11-25T13:36:10Z', note: 'The docs now say what `testng.test.classpath` does: it narrows the class path that TestNG scans.' },
+  { project: 'TestNG', number: 3622, href: 'https://github.com/testng-team/testng/pull/3622', merged: '2026-11-25T13:31:17Z', featured: 1, note: 'Package scans now match each class path entry through its canonical path, for a bug reported in 2014 (issue #573).' },
+  { project: 'TestNG', number: 3605, href: 'https://github.com/testng-team/testng/pull/3605', merged: '2026-11-24T08:11:06Z', note: 'The parallel data-provider test now checks that all 2,000 results arrive.' },
+  { project: 'Maestro', number: 3577, href: 'https://github.com/mobile-dev-inc/Maestro/pull/3577', merged: '2026-09-14T09:54:44Z', note: 'Fixed a dead link in the docs.' },
+];
+
+/** Every merged pull request, newest first. */
+export const merged = [...pullRequests].sort((a, b) => Date.parse(b.merged) - Date.parse(a.merged));
+
+/** The ones the homepage shows, in their homepage order. */
+export const featured = pullRequests.filter(item => item.featured !== undefined).sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0));
+
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** The month of the merge in UTC, such as "Nov 2026". */
+export const mergedMonth = (item: PullRequest) => {
+  const date = new Date(item.merged);
+  return `${months[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+};
+
+/** The note split into plain text and code, so the code can be set as code. */
+export const noteParts = (note: string) => note.split('`').map((text, index) => ({ text, code: index % 2 === 1 }));
