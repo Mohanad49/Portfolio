@@ -1,5 +1,43 @@
 # Verification record
 
+## Release v2.2.0 live checks, 2026-12-05
+
+PR 10 merged at its verified head `fc75815` as `f75eba2`; both commits have the
+tree `0bfa695`. Vercel production deployment `8314200590` succeeded at 18:59:53
+UTC. Checks against https://myehia.vercel.app, uncached, with the scripts in the
+ignored `.research/open-source-page/` (`live-files.mjs`, `live-check.mjs`):
+
+- Files: 93 of the 97 files in a local build of the same tree are byte-identical
+  to what production serves at the same paths. The other four are the AVIF plates
+  `passage-lower` and `passage-upper` in two sizes each, whose encoder output
+  differs between Vercel's Linux build and macOS, as recorded for v2.0.0 and v2.1.0.
+- `/`, `/work/`, the three case studies, `/open-source/`, `/experience/`, and
+  `/sitemap.xml` return 200, and the sitemap lists `/open-source`; a missing path
+  gets the custom 404 page; all 13 legacy `/project/N` redirects return 308 to
+  their targets; the configured security headers are set, with HSTS; and no
+  development record (`DECISIONS.md`, `docs/`, `tasks/`, `.impeccable/`,
+  `.research/`) is served.
+- The homepage has three merge graphs and links to #3622, #3637, and #3638, and
+  the link "All 7 merged pull requests" to `/open-source`. The page has seven rows
+  in the order #3637, #3638, #3636, docs #89, #3622, #3605, Maestro #3577, with six
+  "Nov 2026" months and one "Sep 2026".
+- `/resume.pdf` is the supplied resume byte for byte (191,234 bytes, SHA-256
+  `323ef3325abbc1a57c84686b36d00b77e4262aebfe76bb0bfac5edf0f367f1e2`), served as
+  `application/pdf` with the download name `Mohanad_Yehia_Software_QA_Engineer.pdf`.
+- The full Playwright suite against the live site: 475 passed, 12 skipped, 0
+  failed (487, 19.4 minutes).
+- Hosted on `main`: the post-merge run 47556934140 passed `verify`. Its `windows`
+  job failed once, in "Back to top, the name, and the navigation land on their
+  targets in a 1000px tall window" on Firefox, with the other 159 tests passing.
+  The same tree had passed `windows` on the pull request, and the rerun of the job
+  passed (attempt 2), so the run is green. Single Back to top failures have now
+  been seen on four runs: Windows Firefox on `953cfeb`, Windows Chrome after
+  v2.1.0, the local D-034 baseline on Chromium, and this one. None has been
+  reproduced on a rerun.
+- Saved and published: the replaced version on the locked branch
+  `backup/production-2026-12-05` (`066b563`), the annotated tag
+  `qa-portfolio-v2.2.0` on `f75eba2`, and its GitHub release.
+
 ## Updated resume, D-035: 2026-12-05
 
 `public/resume.pdf` is replaced with the resume the owner supplied on 2026-12-04
