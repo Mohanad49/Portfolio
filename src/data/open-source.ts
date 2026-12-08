@@ -15,6 +15,7 @@ export interface PullRequest {
 }
 
 const pullRequests: PullRequest[] = [
+  { project: 'Allure 3', number: 1385, href: 'https://github.com/allure-framework/allure3/pull/1385', merged: '2026-12-07T07:36:35Z', note: 'In the Awesome report, Ctrl/Cmd+C, Ctrl/Cmd+F and other browser shortcuts work again instead of being swallowed by tree navigation. Fixes issue #1369.' },
   { project: 'TestNG', number: 3637, href: 'https://github.com/testng-team/testng/pull/3637', merged: '2026-11-30T10:52:08Z', featured: 2, note: 'The HTML report’s total running time no longer adds up tests that ran in parallel. Fixes issue #1423, open since 2017.' },
   { project: 'TestNG', number: 3638, href: 'https://github.com/testng-team/testng/pull/3638', merged: '2026-11-30T10:50:39Z', featured: 3, note: 'Class path entries reached through a symbolic link now match on Windows too, which turned TestNG’s Windows CI green again.' },
   { project: 'TestNG', number: 3636, href: 'https://github.com/testng-team/testng/pull/3636', merged: '2026-11-28T17:02:13Z', note: 'The parallel data-provider test now runs on all three thread-pool modes. Fixes issue #3623.' },

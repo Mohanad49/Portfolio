@@ -66,7 +66,7 @@ test('merged open-source work sits between Experience and Approach and leaves th
     'https://github.com/testng-team/testng/pull/3638',
   ]);
   // The rest are one quiet link away.
-  await expect(section.getByRole('link', { name: 'All 7 merged pull requests' })).toHaveAttribute('href', '/open-source');
+  await expect(section.getByRole('link', { name: 'All 8 merged pull requests' })).toHaveAttribute('href', '/open-source');
   // The stage maps chapters by document order, so the section must not become a station of its own.
   expect(await page.evaluate(() => {
     const experience = document.getElementById('experience');
