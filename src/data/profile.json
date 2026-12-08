@@ -56,7 +56,7 @@
       "highlights": [
         "Authored 90+ test cases across 25 user stories covering roles, integration gates, document eligibility, fees, and payment paths.",
         "Built a Bruno collection for Submit Inquiry covering four requestor types and seven negative or validation scenarios.",
-        "Reported an unhandled 500 exposing internal CRM names and error codes mapped to the wrong entity type.",
+        "Found an unhandled 500 where a 400 validation error was specified, and two error codes mapped to the wrong entity type.",
         "Executed the Regularization suite against staging and logged defects in Azure DevOps."
       ]
     }

@@ -165,9 +165,10 @@ test('the open-source page lists every merged pull request, newest first, and th
   await expect(page.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('href', '/#open-source');
   // Merged pull requests only, each linking to its own source, with the month it merged.
   const rows = page.locator('.pulls-list > li');
-  await expect(rows.getByRole('heading', { level: 3 })).toHaveText(['TestNG #3637', 'TestNG #3638', 'TestNG #3636', 'TestNG docs #89', 'TestNG #3622', 'TestNG #3605', 'Maestro #3577']);
+  await expect(rows.getByRole('heading', { level: 3 })).toHaveText(['Allure 3 #1385', 'TestNG #3637', 'TestNG #3638', 'TestNG #3636', 'TestNG docs #89', 'TestNG #3622', 'TestNG #3605', 'Maestro #3577']);
   const pulls = await rows.evaluateAll(items => items.map(item => ({ href: item.querySelector('a')?.getAttribute('href'), merged: item.querySelector('time')?.getAttribute('datetime') ?? '' })));
   expect(pulls.map(pull => pull.href)).toEqual([
+    'https://github.com/allure-framework/allure3/pull/1385',
     'https://github.com/testng-team/testng/pull/3637',
     'https://github.com/testng-team/testng/pull/3638',
     'https://github.com/testng-team/testng/pull/3636',
@@ -179,7 +180,7 @@ test('the open-source page lists every merged pull request, newest first, and th
   const merged = pulls.map(pull => Date.parse(pull.merged));
   expect(merged.every(time => Number.isFinite(time))).toBe(true);
   expect(merged).toEqual([...merged].sort((a, b) => b - a));
-  await expect(rows.locator('.pull-month')).toHaveText([...Array(6).fill('Merged Nov 2026'), 'Merged Sep 2026']);
+  await expect(rows.locator('.pull-month')).toHaveText(['Merged Dec 2026', ...Array(6).fill('Merged Nov 2026'), 'Merged Sep 2026']);
   // The upstream line is drawing, so assistive technology never meets it.
   for (const graph of await rows.locator('.pull-merge').all()) await expect(graph).toHaveAttribute('aria-hidden', 'true');
   // The homepage features three of the same pull requests, and its link to this page counts all of them.
@@ -188,7 +189,7 @@ test('the open-source page lists every merged pull request, newest first, and th
   const featured = await section.getByRole('list', { name: 'Merged pull requests' }).getByRole('link').evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')));
   expect(featured).toHaveLength(3);
   for (const href of featured) expect(pulls.map(pull => pull.href)).toContain(href);
-  await section.getByRole('link', { name: 'All 7 merged pull requests' }).click();
+  await section.getByRole('link', { name: 'All 8 merged pull requests' }).click();
   await expect(page).toHaveURL(/\/open-source\/?$/);
   await expect(page.locator('h1')).toHaveText('Merged upstream.');
 });
