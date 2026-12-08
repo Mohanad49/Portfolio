@@ -85,7 +85,7 @@ local copy verification. Public copy links to the retained source commits.
 
 ## Merged open-source pull requests
 
-Checked on 2026-12-04 through the GitHub API. Each is merged and authored by
+Checked on 2026-12-08 through the GitHub API. Each is merged and authored by
 Mohanad49. Pull requests still in review are left out until they merge. The site
 reads them from one list, `src/data/open-source.ts`: the `/open-source` page shows
 all of them, newest first by merge time, and the homepage shows the three marked
@@ -93,6 +93,7 @@ as featured.
 
 | Pull request | Merged (UTC) | Homepage | Line on the site |
 | --- | --- | --- | --- |
+| [allure-framework/allure3#1385](https://github.com/allure-framework/allure3/pull/1385) | 2026-12-07 07:36 | | In the Awesome report, browser shortcuts such as Ctrl/Cmd+C and Ctrl/Cmd+F work again instead of being swallowed by tree navigation; fixes issue #1369 |
 | [testng-team/testng#3637](https://github.com/testng-team/testng/pull/3637) | 2026-11-30 10:52 | 2nd | The HTML report's total running time no longer adds up tests that ran in parallel; fixes issue #1423, open since 2017 |
 | [testng-team/testng#3638](https://github.com/testng-team/testng/pull/3638) | 2026-11-30 10:50 | 3rd | Class path entries reached through a symbolic link now match on Windows too, which turned TestNG's Windows CI green again |
 | [testng-team/testng#3636](https://github.com/testng-team/testng/pull/3636) | 2026-11-28 17:02 | | The parallel data-provider test now runs on all three thread-pool modes; fixes issue #3623 |
