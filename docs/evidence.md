@@ -31,11 +31,11 @@ local copy verification. Public copy links to the retained source commits.
   supplied resume. Do not generalize 85% to the complete platform or mobile app.
   The owner explicitly confirmed the updated case and defect totals on 2026-10-23.
   The local DOCX and PDF already contain those totals. The published PDF is an exact
-  copy of the resume the owner supplied on 2026-12-04, SHA-256
-  323ef3325abbc1a57c84686b36d00b77e4262aebfe76bb0bfac5edf0f367f1e2 (191,234 bytes).
-  It differs from the 2026-11-28 version (SHA-256
-  c94d04d660dbd1630b76f5074f6d776439dc39197429ebf9f4280a2168d70f90) only in its
-  TestNG open-source entry, which now also names the #1423 report fix. Its
+  copy of the owner's resume as updated on 2026-12-10, SHA-256
+  31ed1a199c93e59433f858b74cec4bb3fb8893d868ee18700d3068c85661e00c (142,998 bytes).
+  It differs from the 2026-12-04 version (SHA-256
+  323ef3325abbc1a57c84686b36d00b77e4262aebfe76bb0bfac5edf0f367f1e2) only in adding
+  the ISTQB CT-GenAI certification, to the summary and the certifications list. Its
   employment figures are the ones above. The resume is the owner's own document and
   says it fixed #573; the site's pages keep the narrower wording recorded below.
 - Atos: 90+ cases across 25 user stories; internship and PDPC project involvement
@@ -43,6 +43,8 @@ local copy verification. Public copy links to the retained source commits.
 - Employer art is conceptual. Internal screenshots, production data, and private
   implementation material are not inputs to generated assets or public copy.
 - Credentials: ISTQB CTFL 4.0 and the ML specialization are supported by the resume.
+  ISTQB CT-GenAI (Testing with Generative AI) is supported by the ESTB result email
+  of 2026-12-09: exam 2026-12-03, certified 2026-12-05, certificate code 261201135.
 - No claims about money saved, increased revenue, reduced production incidents,
   test execution speedups, team size, or external adoption without further evidence.
 
