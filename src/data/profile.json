@@ -97,6 +97,11 @@
       "image": "/certs/istqb-ctfl.svg"
     },
     {
+      "name": "ISTQB Certified Tester, Testing with Generative AI",
+      "detail": "CT-GenAI, 2026",
+      "image": "/certs/istqb-ct-genai.svg"
+    },
+    {
       "name": "Machine Learning Specialization",
       "detail": "DeepLearning.AI / Stanford University, Coursera",
       "image": "/certs/ml-specialization.jpg"
