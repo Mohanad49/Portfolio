@@ -87,7 +87,7 @@ local copy verification. Public copy links to the retained source commits.
 
 ## Merged open-source pull requests
 
-Checked on 2026-12-08 through the GitHub API. Each is merged and authored by
+Checked on 2026-12-18 through the GitHub API. Each is merged and authored by
 Mohanad49. Pull requests still in review are left out until they merge. The site
 reads them from one list, `src/data/open-source.ts`: the `/open-source` page shows
 all of them, newest first by merge time, and the homepage shows the three marked
@@ -95,6 +95,10 @@ as featured.
 
 | Pull request | Merged (UTC) | Homepage | Line on the site |
 | --- | --- | --- | --- |
+| [onsi/ginkgo#1714](https://github.com/onsi/ginkgo/pull/1714) | 2026-12-14 13:29 | | Ginkgo stops with an error on a package argument that doesn't exist, such as the `2` in `ginkgo -p 2`, instead of quietly skipping it; fixes issue #1397 |
+| [onsi/ginkgo#1713](https://github.com/onsi/ginkgo/pull/1713) | 2026-12-14 13:16 | | In an ordered container, the outer `AfterAll` and `DeferCleanup` run when a nested `BeforeAll` skips the last spec; fixes issue #980, open since 2022 |
+| [testng-team/testng#3798](https://github.com/testng-team/testng/pull/3798) | 2026-12-14 07:44 | | Each call of a method that runs more than once gets its own date in `ISuite.getAllInvokedMethods`, not the date of its last call; fixes issue #3785 |
+| [testng-team/testng#3799](https://github.com/testng-team/testng/pull/3799) | 2026-12-14 07:42 | | JUnit reports list results of the same priority in the order they started, as testng-results.xml already did; fixes issue #421, open since 2013 |
 | [allure-framework/allure3#1385](https://github.com/allure-framework/allure3/pull/1385) | 2026-12-07 07:36 | | In the Awesome report, browser shortcuts such as Ctrl/Cmd+C and Ctrl/Cmd+F work again instead of being swallowed by tree navigation; fixes issue #1369 |
 | [testng-team/testng#3637](https://github.com/testng-team/testng/pull/3637) | 2026-11-30 10:52 | 2nd | The HTML report's total running time no longer adds up tests that ran in parallel; fixes issue #1423, open since 2017 |
 | [testng-team/testng#3638](https://github.com/testng-team/testng/pull/3638) | 2026-11-30 10:50 | 3rd | Class path entries reached through a symbolic link now match on Windows too, which turned TestNG's Windows CI green again |
@@ -104,6 +108,12 @@ as featured.
 | [testng-team/testng#3605](https://github.com/testng-team/testng/pull/3605) | 2026-11-24 08:11 | | The parallel data-provider test checks that all 2,000 results arrive |
 | [mobile-dev-inc/Maestro#3577](https://github.com/mobile-dev-inc/Maestro/pull/3577) | 2026-09-14 09:54 | | A dead link in the docs is fixed |
 
+- The four pull requests merged on 2026-12-14 each say "Fixes" their issue, and
+  GitHub lists that issue as closed by them: #3798 closes #3785 (opened
+  2026-12-13), #3799 closes #421 (opened 2013-08-09), ginkgo #1713 closes #980
+  (opened 2022-05-18), and ginkgo #1714 closes #1397 (opened 2024-04-26). #1714
+  applies to `ginkgo` run, `build`, `watch`, and `labels`; the site names only
+  the case from the issue.
 - #3637 says "Fixes #1423", and GitHub lists #1423 as closed by it. #1423 was
   opened on 2017-05-01. The PR changes only the total in the report's Times panel:
   overlapping time counts once, and gaps in which no test ran are not counted, so

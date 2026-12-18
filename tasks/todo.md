@@ -225,3 +225,9 @@ are linked from PR 5 and the shared verification record.
 - [x] Live checks: files against a local build, routes, redirects, headers, the new page, the homepage's three, resume bytes, and the full suite against the live site.
 - [x] Tag `qa-portfolio-v2.2.0` and publish its GitHub release.
 - [x] Record the release in `docs/release.md`, `docs/verification.md`, and D-036.
+
+## Twelve merged pull requests, 2026-12-18
+
+- [x] Add testng#3798, testng#3799, ginkgo#1713, and ginkgo#1714 with their merge times from GitHub.
+- [x] Keep the homepage's three featured pull requests; the link and the page count 12.
+- [x] Check, lint, build, the full Playwright matrix, Lighthouse, and GPU captures.
