@@ -1,5 +1,87 @@
 # Verification record
 
+## Two scroll races, D-037: local checks, 2026-12-18
+
+Run 50306741207 on `cdba730`, the same tree as today's `main` (`23f9aec`), failed
+one test in each job, with no retries:
+
+- `windows`, Firefox: "Back to top, the name, and the navigation land on their
+  targets in a 700px tall window". The trace shows the failure on the name, not on
+  Back to top. Focusing the name moved the page 393 pixels (`#smooth-content` from
+  -17384 to -16991). Enter followed 20 ms later, the page scrolled to 0, and the
+  content stayed at -16991 for the whole 8 seconds of the check. The trace of run
+  48187049481 (2026-12-08, Chromium, 1000px window) shows the same: the name
+  focused, Enter 10 ms later, and the headline never in view.
+- `verify`, WebKit at tablet size: "case studies move their artwork and reading
+  progress while the prose remains steady". On Cal.diy the scroll to the first
+  heading left the page at 0, so the artwork never moved.
+
+Causes, from the traces and the GSAP 3.15 source:
+
+- Homepage: ScrollSmoother scrolls focused elements into view. The chrome is fixed
+  outside `#smooth-content`, so it centred the name instantly and left its proxy
+  flagged as set. The smooth jump to the top that followed within the same frame
+  was then completed with its updates suppressed, and the content was never drawn
+  at the new position.
+- Reading pages: `html` has `scroll-behavior: smooth`. The italic serif loads 400 ms
+  after `load` and sends `portfolio:layout`, and `motion.ts` answered it (and fonts
+  `loadingdone`) with a forced `ScrollTrigger.refresh()`. A refresh records the
+  scroll, measures at 0, and restores the recorded position, which cancels a smooth
+  scroll in progress.
+
+Reproduced in ignored scratch probes under `.research/flakes/`, Chromium, Firefox,
+and WebKit, before and after the fix:
+
+| Case | Before | After |
+| --- | --- | --- |
+| Name focused and followed in one task | content frozen 15 of 15 | 0 of 9 |
+| Name focused, then Enter through Playwright | frozen 1 of 15 | 0 of 9 |
+| Name followed one or two frames after focus | frozen 0 of 30 | 0 of 18 |
+| `portfolio:layout` during a smooth scroll | stopped at 2 to 147 px, 9 of 9 | reached the heading, 9 of 9 |
+
+The original case-study test did not fail in 40 repeats on WebKit at tablet size
+with four workers on this Mac, so the forced interleavings above are the evidence.
+
+The fix, in two files: `stage/main.ts` lets the smoother scroll only for focus
+inside `#smooth-content`, and `motion.ts` refreshes with `ScrollTrigger.refresh(true)`,
+which waits for a scroll in progress to end.
+
+Three regression tests, on the build without the fix and then with it, three runs
+on each of the nine projects:
+
+- "focusing the name keeps the reading position": failed 9 of 9 on desktop, where
+  the smoother runs, and passed on tablet and mobile. With the fix, it passed 27
+  of 27.
+- "following the name the moment it is focused brings the content to the top":
+  failed 9 of 9 on desktop. With the fix, it passed 27 of 27.
+- "a late layout change does not stop a scroll that is under way": failed 27 of 27.
+  With the fix, it passed 54 of 54. It blocks the page's own late serif and waits
+  for the motion to run, so the one change in play is the one it sends.
+
+The gate with the fix:
+
+- `astro check` and ESLint: clean. Build: 21 pages.
+- Playwright on the production build, Chromium, Firefox, and WebKit at desktop,
+  tablet, and mobile sizes: 502 passed, 12 skipped, 0 failed (15.3 minutes),
+  including the three new tests.
+- Mobile Lighthouse, three runs per route: every assertion passed on seven routes,
+  with median performance scores of 98 to 99. These are lab results.
+- Fresh-page captures on this Mac's GPU at phone, tablet, and desktop sizes. With
+  the name focused at the foot of the homepage the page stays put (21407 before and
+  after at desktop size), and following it lands on the headline. On Cal.diy a
+  smooth scroll with a layout change sent during it lands on the first heading, 80
+  to 88 pixels from the top. No browser errors were logged.
+
+Known and not changed:
+
+- The reading-page motion starts a few frames after load, and its first measure is
+  still a forced refresh. A smooth scroll started before then can still be cut:
+  with the fix, 7 of 45 runs of the new test that scrolled straight after load
+  stopped short. The test now waits for the motion, as the case-study test does.
+- A refresh that runs in the frame a smooth scroll starts, before the browser has
+  reported any scrolling, can still cancel it. With the fix, Firefox did this in 6
+  of 20 runs that started a scroll just as the page's own late refresh ran.
+
 ## Twelve merged pull requests: local checks, 2026-12-18
 
 Four pull requests merged on 2026-12-14 join the list in `src/data/open-source.ts`:

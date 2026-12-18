@@ -161,6 +161,36 @@ for (const height of [1000, 700]) {
   });
 }
 
+// The name sits in the fixed chrome, outside the page that scrolls. Focusing it once moved the page,
+// and following it in the same moment then left the content where it was while the page had
+// scrolled to the top.
+test('focusing the name keeps the reading position', async ({ page }) => {
+  await withoutStage(page);
+  await page.goto('/');
+  await released(page);
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await settled(page);
+  const reading = await page.evaluate(() => Math.round(scrollY));
+  await page.getByRole('link', { name: 'Mohanad Yehia, back to top', exact: true }).focus();
+  await expect(page.locator('#contact')).toBeInViewport();
+  expect(await page.evaluate(() => Math.round(scrollY))).toBe(reading);
+});
+
+test('following the name the moment it is focused brings the content to the top', async ({ page }) => {
+  await withoutStage(page);
+  await page.goto('/');
+  await released(page);
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await settled(page);
+  // Focused and followed within one task, before the page draws another frame.
+  await page.getByRole('link', { name: 'Mohanad Yehia, back to top', exact: true }).evaluate(link => {
+    (link as HTMLElement).focus();
+    (link as HTMLElement).click();
+  });
+  await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBeLessThanOrEqual(2);
+  await expect(page.locator('h1')).toBeInViewport();
+});
+
 test('the compact menu traps nothing, closes with Escape, and returns focus', async ({ page }) => {
   await withoutStage(page);
   test.skip(isWide(page), 'Wide layouts show the navigation directly.');

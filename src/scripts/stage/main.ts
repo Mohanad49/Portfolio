@@ -94,6 +94,11 @@ function setup({ motion, wide, fine }: { motion: boolean; wide: boolean; fine: b
   // True while this script hands focus to a target it is already scrolling to. The smoother
   // otherwise centres whatever receives focus, which sent "Back to top" to the middle of the page.
   let placingFocus = false;
+  // The smoother only scrolls for focus inside the content it moves. The chrome is fixed outside it:
+  // centring a link there jumped the page, and an in-page jump made straight after that jump left the
+  // content standing where it was while the page itself had scrolled to the top.
+  const smoothed = document.getElementById('smooth-content');
+  const scrollsFor = (target: EventTarget | null) => !placingFocus && target instanceof Node && Boolean(smoothed?.contains(target));
   const pinnable = all('.layers-stage, .project-stage, .career-stage, .method-stage');
   // These change layout when they hold, so they are measured in the layout they would hold in.
   const holdable = all('.layers-stage, .career-stage, .method-stage');
@@ -117,7 +122,7 @@ function setup({ motion, wide, fine }: { motion: boolean; wide: boolean; fine: b
 
   slice(() => {
   smoother = wide && fine
-    ? ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1.05, smoothTouch: false, effects: false, onFocusIn: () => !placingFocus })
+    ? ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1.05, smoothTouch: false, effects: false, onFocusIn: (_self, event) => scrollsFor(event.target) })
     : null;
   });
 

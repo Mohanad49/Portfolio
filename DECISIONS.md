@@ -536,3 +536,27 @@ released the change once the hosted checks passed. The version it replaced,
 locked branch `backup/production-2026-12-05`, and its Vercel deployment stays
 available for recovery. The release, its live checks, and the recovery steps are
 in [release and recovery](docs/release.md) and [verification](docs/verification.md).
+
+## D-037: Fix the two scroll races the tests kept catching
+
+The Back to top test had failed now and then since November, and on 2026-12-18
+a case-study test failed as well, each once in the run after PR 14 merged. Both
+were the page, not the tests.
+
+On the homepage, the smooth-scroll library scrolls to whatever receives keyboard
+focus. My name in the chrome sits outside the content that library moves, so
+focusing it jumped the page by about 400 pixels for nothing. When the name was
+followed before the next frame, the content then stayed where it was while the
+page itself had scrolled to the top: Back to top showed the closing section. As
+in D-024, the page now decides when focus may move it: the library only scrolls
+for focus inside its own content.
+
+On the reading pages, the italic serif arrives a moment after load and the page
+measures itself again. That measuring put the page back where a smooth scroll in
+progress had started, so a scroll could stop short or never leave the top. The
+page now lets a scroll in progress finish before it measures.
+
+Three new tests reproduce the two races and fail without the fix. Retries stay at
+0, so a race like these keeps failing the run instead of passing on a second try.
+The checks are in [verification](docs/verification.md).
+

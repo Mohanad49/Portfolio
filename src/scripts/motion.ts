@@ -99,7 +99,9 @@ export function initMotion() {
   }, { rootMargin: '700px' });
   document.querySelectorAll<HTMLImageElement>('.material-field img').forEach(image => imageObserver.observe(image));
 
-  const refresh = () => ScrollTrigger.refresh();
+  // A safe refresh waits for a scroll in progress to end. Measuring mid-scroll returned the page to
+  // where that scroll began, so a late font could stop a smooth scroll to an anchor short of it.
+  const refresh = () => ScrollTrigger.refresh(true);
   const resize = () => {
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(configure, 180);
