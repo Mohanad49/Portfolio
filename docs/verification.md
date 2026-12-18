@@ -1,5 +1,26 @@
 # Verification record
 
+## Twelve merged pull requests: local checks, 2026-12-18
+
+Four pull requests merged on 2026-12-14 join the list in `src/data/open-source.ts`:
+testng-team/testng#3798 and #3799, and onsi/ginkgo#1713 and #1714. Each merge
+time comes from the GitHub API, and each is authored by Mohanad49 (see the
+evidence ledger). The homepage keeps its three featured pull requests. Its link
+and the page count the list, so both now say 12. The page description now names
+Ginkgo and Allure 3 as well.
+
+- `astro check` and `eslint`: clean. Build: 21 pages. The built homepage says
+  "All 12 merged pull requests", and the page lists 12 rows.
+- Playwright on the production build, Chromium, Firefox, and WebKit at desktop,
+  tablet, and mobile sizes: 475 passed, 12 skipped, 0 failed (17.3 minutes).
+- Mobile Lighthouse, three runs per route: every assertion passed on seven
+  routes. Medians for `/open-source/`: performance 99, LCP 1.898 seconds,
+  CLS 0.0006. These are lab results.
+- Fresh-page captures on this Mac's GPU at phone, tablet, and desktop sizes: the
+  page cold and its rows arriving, and the homepage section merging and its link
+  landing on the page. The four new rows keep the row layout at every size, and
+  no browser errors were logged. Captures are in the ignored `.research/twelve/`.
+
 ## Release v2.2.0 live checks, 2026-12-05
 
 PR 10 merged at its verified head `fc75815` as `f75eba2`; both commits have the

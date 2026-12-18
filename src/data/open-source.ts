@@ -15,6 +15,10 @@ export interface PullRequest {
 }
 
 const pullRequests: PullRequest[] = [
+  { project: 'Ginkgo', number: 1714, href: 'https://github.com/onsi/ginkgo/pull/1714', merged: '2026-12-14T13:29:35Z', note: 'Ginkgo now stops with an error on a package argument that doesn’t exist, such as the `2` in `ginkgo -p 2`, instead of quietly skipping it. Fixes issue #1397.' },
+  { project: 'Ginkgo', number: 1713, href: 'https://github.com/onsi/ginkgo/pull/1713', merged: '2026-12-14T13:16:36Z', note: 'In an ordered container, the outer `AfterAll` and `DeferCleanup` now run when a nested `BeforeAll` skips the last spec. Fixes issue #980, open since 2022.' },
+  { project: 'TestNG', number: 3798, href: 'https://github.com/testng-team/testng/pull/3798', merged: '2026-12-14T07:44:55Z', note: 'Each call of a method that runs more than once now gets its own date in `ISuite.getAllInvokedMethods`, not the date of its last call. Fixes issue #3785.' },
+  { project: 'TestNG', number: 3799, href: 'https://github.com/testng-team/testng/pull/3799', merged: '2026-12-14T07:42:08Z', note: 'JUnit reports now list results of the same priority in the order they started, as testng-results.xml already did. Fixes issue #421, open since 2013.' },
   { project: 'Allure 3', number: 1385, href: 'https://github.com/allure-framework/allure3/pull/1385', merged: '2026-12-07T07:36:35Z', note: 'In the Awesome report, Ctrl/Cmd+C, Ctrl/Cmd+F and other browser shortcuts work again instead of being swallowed by tree navigation. Fixes issue #1369.' },
   { project: 'TestNG', number: 3637, href: 'https://github.com/testng-team/testng/pull/3637', merged: '2026-11-30T10:52:08Z', featured: 2, note: 'The HTML report’s total running time no longer adds up tests that ran in parallel. Fixes issue #1423, open since 2017.' },
   { project: 'TestNG', number: 3638, href: 'https://github.com/testng-team/testng/pull/3638', merged: '2026-11-30T10:50:39Z', featured: 3, note: 'Class path entries reached through a symbolic link now match on Windows too, which turned TestNG’s Windows CI green again.' },
