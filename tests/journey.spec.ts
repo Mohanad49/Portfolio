@@ -75,6 +75,24 @@ test('every case-study heading is readable once it is scrolled into view', async
   }
 });
 
+// The serif face arrives a moment after load, and the page measures itself again. A smooth scroll
+// under way at that moment once stopped where it began.
+test('a late layout change does not stop a scroll that is under way', async ({ page }) => {
+  // The page's own late face is held back, so the one change in play is the one sent here.
+  await page.route(/\/bodoni-moda-latin-opsz-italic\.[^/]+\.woff2$/, route => route.abort());
+  await page.goto('/work/caldiy');
+  // The motion is running, as in the test below, so its own first measure is behind it.
+  const artwork = page.locator('.material-field--case .material-object');
+  await expect.poll(() => artwork.evaluate(element => getComputedStyle(element).transform)).toContain('matrix3d');
+  const heading = page.locator('.case-prose h2').first();
+  await heading.evaluate(async element => {
+    element.scrollIntoView(); // smooth, like every scroll on the reading pages
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    window.dispatchEvent(new Event('portfolio:layout'));
+  });
+  await expect(heading).toBeInViewport();
+});
+
 test('case studies move their artwork and reading progress while the prose remains steady', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));

@@ -231,3 +231,11 @@ are linked from PR 5 and the shared verification record.
 - [x] Add testng#3798, testng#3799, ginkgo#1713, and ginkgo#1714 with their merge times from GitHub.
 - [x] Keep the homepage's three featured pull requests; the link and the page count 12.
 - [x] Check, lint, build, the full Playwright matrix, Lighthouse, and GPU captures.
+
+## Scroll races, D-037, 2026-12-18
+
+- [x] Diagnose the two failures in run 50306741207 from their traces.
+- [x] Reproduce both races on three engines, and record what the fix changes.
+- [x] Fix the page in `stage/main.ts` and `motion.ts`, and add three regression tests that fail without the fix.
+- [x] Check, lint, build, the full Playwright matrix, Lighthouse, and GPU captures.
+
