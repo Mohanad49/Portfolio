@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { bring, released, withoutStage } from './support';
 
 const routes = ['/', '/work', '/work/testpulse', '/work/caldiy', '/work/llm-evaluation', '/open-source'];
-const resumeDigest = '31ed1a199c93e59433f858b74cec4bb3fb8893d868ee18700d3068c85661e00c';
+const resumeDigest = 'f74d21713f2d5bc0a8cf3fa163e39a9ad7853b7b94fef4633762ff07dce8ffd1';
 
 // The stage has its own tests in stage.spec.ts.
 test.beforeEach(async ({ page }) => { await withoutStage(page); });
@@ -165,9 +165,18 @@ test('the open-source page lists every merged pull request, newest first, and th
   await expect(page.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('href', '/#open-source');
   // Merged pull requests only, each linking to its own source, with the month it merged.
   const rows = page.locator('.pulls-list > li');
-  await expect(rows.getByRole('heading', { level: 3 })).toHaveText(['Ginkgo #1714', 'Ginkgo #1713', 'TestNG #3798', 'TestNG #3799', 'Allure 3 #1385', 'TestNG #3637', 'TestNG #3638', 'TestNG #3636', 'TestNG docs #89', 'TestNG #3622', 'TestNG #3605', 'Maestro #3577']);
+  await expect(rows.getByRole('heading', { level: 3 })).toHaveText(['Mocha #6497', 'CodeceptJS #5937', 'TestNG #3801', 'Test Reporter #909', 'pytest #15492', 'Ginkgo #1717', 'Gomega #953', 'GreenMail #1184', 'Robot Framework Browser #5748', 'Ginkgo #1714', 'Ginkgo #1713', 'TestNG #3798', 'TestNG #3799', 'Allure 3 #1385', 'TestNG #3637', 'TestNG #3638', 'TestNG #3636', 'TestNG docs #89', 'TestNG #3622', 'TestNG #3605', 'Maestro #3577']);
   const pulls = await rows.evaluateAll(items => items.map(item => ({ href: item.querySelector('a')?.getAttribute('href'), merged: item.querySelector('time')?.getAttribute('datetime') ?? '' })));
   expect(pulls.map(pull => pull.href)).toEqual([
+    'https://github.com/mochajs/mocha/pull/6497',
+    'https://github.com/codeceptjs/CodeceptJS/pull/5937',
+    'https://github.com/testng-team/testng/pull/3801',
+    'https://github.com/dorny/test-reporter/pull/909',
+    'https://github.com/pytest-dev/pytest/pull/15492',
+    'https://github.com/onsi/ginkgo/pull/1717',
+    'https://github.com/onsi/gomega/pull/953',
+    'https://github.com/greenmail-mail-test/greenmail/pull/1184',
+    'https://github.com/MarketSquare/robotframework-browser/pull/5748',
     'https://github.com/onsi/ginkgo/pull/1714',
     'https://github.com/onsi/ginkgo/pull/1713',
     'https://github.com/testng-team/testng/pull/3798',
@@ -184,7 +193,7 @@ test('the open-source page lists every merged pull request, newest first, and th
   const merged = pulls.map(pull => Date.parse(pull.merged));
   expect(merged.every(time => Number.isFinite(time))).toBe(true);
   expect(merged).toEqual([...merged].sort((a, b) => b - a));
-  await expect(rows.locator('.pull-month')).toHaveText([...Array(5).fill('Merged Dec 2026'), ...Array(6).fill('Merged Nov 2026'), 'Merged Sep 2026']);
+  await expect(rows.locator('.pull-month')).toHaveText([...Array(14).fill('Merged Dec 2026'), ...Array(6).fill('Merged Nov 2026'), 'Merged Sep 2026']);
   // The upstream line is drawing, so assistive technology never meets it.
   for (const graph of await rows.locator('.pull-merge').all()) await expect(graph).toHaveAttribute('aria-hidden', 'true');
   // The homepage features three of the same pull requests, and its link to this page counts all of them.
@@ -193,7 +202,7 @@ test('the open-source page lists every merged pull request, newest first, and th
   const featured = await section.getByRole('list', { name: 'Merged pull requests' }).getByRole('link').evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')));
   expect(featured).toHaveLength(3);
   for (const href of featured) expect(pulls.map(pull => pull.href)).toContain(href);
-  await section.getByRole('link', { name: 'All 12 merged pull requests' }).click();
+  await section.getByRole('link', { name: 'All 21 merged pull requests' }).click();
   await expect(page).toHaveURL(/\/open-source\/?$/);
   await expect(page.locator('h1')).toHaveText('Merged upstream.');
 });

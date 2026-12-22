@@ -239,3 +239,10 @@ are linked from PR 5 and the shared verification record.
 - [x] Fix the page in `stage/main.ts` and `motion.ts`, and add three regression tests that fail without the fix.
 - [x] Check, lint, build, the full Playwright matrix, Lighthouse, and GPU captures.
 
+## Twenty-one merged pull requests, 2026-12-22
+
+- [x] Add the nine pull requests merged from 2026-12-18 to 2026-12-21, checked against GitHub, and keep the homepage's three.
+- [x] Publish the resume of 2026-12-22 at `/resume.pdf` and pin its checksum.
+- [x] Keep long project names whole at 320px with 200% text.
+- [x] Check, lint, build, the full Playwright matrix, Lighthouse, and GPU captures.
+

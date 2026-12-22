@@ -31,11 +31,13 @@ local copy verification. Public copy links to the retained source commits.
   supplied resume. Do not generalize 85% to the complete platform or mobile app.
   The owner explicitly confirmed the updated case and defect totals on 2026-10-23.
   The local DOCX and PDF already contain those totals. The published PDF is an exact
-  copy of the owner's resume as updated on 2026-12-10, SHA-256
-  31ed1a199c93e59433f858b74cec4bb3fb8893d868ee18700d3068c85661e00c (142,998 bytes).
-  It differs from the 2026-12-04 version (SHA-256
-  323ef3325abbc1a57c84686b36d00b77e4262aebfe76bb0bfac5edf0f367f1e2) only in adding
-  the ISTQB CT-GenAI certification, to the summary and the certifications list. Its
+  copy of the owner's resume as updated on 2026-12-22, SHA-256
+  f74d21713f2d5bc0a8cf3fa163e39a9ad7853b7b94fef4633762ff07dce8ffd1 (192,727 bytes).
+  Its text differs from the 2026-12-10 version (SHA-256
+  31ed1a199c93e59433f858b74cec4bb3fb8893d868ee18700d3068c85661e00c) only in the
+  heading "Open Source Contributions (21 merged pull requests)". The 2026-12-10
+  version added the ISTQB CT-GenAI certification, to the summary and the
+  certifications list. Its
   employment figures are the ones above. The resume is the owner's own document and
   says it fixed #573; the site's pages keep the narrower wording recorded below.
 - Atos: 90+ cases across 25 user stories; internship and PDPC project involvement
@@ -87,14 +89,25 @@ local copy verification. Public copy links to the retained source commits.
 
 ## Merged open-source pull requests
 
-Checked on 2026-12-18 through the GitHub API. Each is merged and authored by
-Mohanad49. Pull requests still in review are left out until they merge. The site
-reads them from one list, `src/data/open-source.ts`: the `/open-source` page shows
-all of them, newest first by merge time, and the homepage shows the three marked
-as featured.
+Checked on 2026-12-22 through the GitHub API. Each is merged and authored by
+Mohanad49. `gh search prs --author Mohanad49 --merged` lists 21 merged pull
+requests outside Mohanad49's own repositories and the
+AhmedWaleedElFar/31-5allasny-Finance team repository, the same 21 as below. Pull
+requests still in review are left out until they merge. The site reads them from
+one list, `src/data/open-source.ts`: the `/open-source` page shows all of them,
+newest first by merge time, and the homepage shows the three marked as featured.
 
 | Pull request | Merged (UTC) | Homepage | Line on the site |
 | --- | --- | --- | --- |
+| [mochajs/mocha#6497](https://github.com/mochajs/mocha/pull/6497) | 2026-12-21 17:18 | | Mocha fails with an error that names the file when a test file never finishes loading, instead of exiting with success and no output; fixes issue #4948, open since 2022 |
+| [codeceptjs/CodeceptJS#5937](https://github.com/codeceptjs/CodeceptJS/pull/5937) | 2026-12-21 12:38 | | With `mocha.retries` set, failing scenarios from `.feature` files are retried like classic scenarios; part of issue #2961 |
+| [testng-team/testng#3801](https://github.com/testng-team/testng/pull/3801) | 2026-12-20 15:07 | | The per-class JUnit reports list the test methods an excluded group leaves out, as skipped, the way they already listed disabled ones, for a bug reported in 2018 (issue #1830) |
+| [dorny/test-reporter#909](https://github.com/dorny/test-reporter/pull/909) | 2026-12-20 12:42 | | A Dart or Flutter test file that fails to load shows up as a failed test, instead of a green report with no tests; fixes issue #474, open since 2024 |
+| [pytest-dev/pytest#15492](https://github.com/pytest-dev/pytest/pull/15492) | 2026-12-20 09:19 | | Attributes recorded with `record_xml_attribute` reach the JUnit XML report when the tests run under pytest-xdist; fixes issue #8654, open since 2020 |
+| [onsi/ginkgo#1717](https://github.com/onsi/ginkgo/pull/1717) | 2026-12-19 15:22 | | `ginkgo unfocus` removes only `Focus` decorators, instead of every identifier named `Focus` and the character after it; fixes issue #1716 |
+| [onsi/gomega#953](https://github.com/onsi/gomega/pull/953) | 2026-12-19 15:21 | | `HaveHTTPStatus`, `HaveHTTPBody` and `HaveHTTPHeaderWithValue` fail with their usual error on a nil response instead of panicking; fixes issue #952 |
+| [greenmail-mail-test/greenmail#1184](https://github.com/greenmail-mail-test/greenmail/pull/1184) | 2026-12-19 07:47 | | IMAP `SEARCH FROM`, `TO`, `CC` and `BCC` match part of an address or a display name, ignoring case, as RFC 3501 describes |
+| [MarketSquare/robotframework-browser#5748](https://github.com/MarketSquare/robotframework-browser/pull/5748) | 2026-12-18 19:31 | | `Wait For Elements State` with `stable` and no timeout waits within one browser timeout, instead of up to twice it; fixes issue #5746 |
 | [onsi/ginkgo#1714](https://github.com/onsi/ginkgo/pull/1714) | 2026-12-14 13:29 | | Ginkgo stops with an error on a package argument that doesn't exist, such as the `2` in `ginkgo -p 2`, instead of quietly skipping it; fixes issue #1397 |
 | [onsi/ginkgo#1713](https://github.com/onsi/ginkgo/pull/1713) | 2026-12-14 13:16 | | In an ordered container, the outer `AfterAll` and `DeferCleanup` run when a nested `BeforeAll` skips the last spec; fixes issue #980, open since 2022 |
 | [testng-team/testng#3798](https://github.com/testng-team/testng/pull/3798) | 2026-12-14 07:44 | | Each call of a method that runs more than once gets its own date in `ISuite.getAllInvokedMethods`, not the date of its last call; fixes issue #3785 |
@@ -108,6 +121,22 @@ as featured.
 | [testng-team/testng#3605](https://github.com/testng-team/testng/pull/3605) | 2026-11-24 08:11 | | The parallel data-provider test checks that all 2,000 results arrive |
 | [mobile-dev-inc/Maestro#3577](https://github.com/mobile-dev-inc/Maestro/pull/3577) | 2026-09-14 09:54 | | A dead link in the docs is fixed |
 
+- Of the nine merged from 2026-12-18 to 2026-12-21, six say "Fixes" or "Closes"
+  their issue, and GitHub lists that issue as closed by them: robotframework-browser
+  #5746, gomega #952, ginkgo #1716, pytest #8654 (opened 2020-06-02), test-reporter
+  #474 (opened 2024-06-13), and mocha #4948 (opened 2022-11-20). Mohanad49 opened
+  gomega #952 and ginkgo #1716 the day before the fixes.
+- TestNG #3801 says "Refs #1830", because the issue also asks for the console
+  summary to match, which the pull request leaves alone. #1830 was opened on
+  2018-06-13 and closed on 2026-12-21, after the merge, so the site says the bug
+  was reported in 2018 and does not say the pull request fixed or closed it.
+- CodeceptJS #5937 says "Refs #2961" for the first half of that issue, which is
+  still open, so the site says "part of issue #2961". It merged into `4.x`, the
+  repository's default branch.
+- GreenMail #1184 links no issue. The site restates its change and the RFC it
+  follows.
+- Mocha #6497 names a limit: in parallel mode, worker IPC can keep the event loop
+  alive, so a stuck load can still hang. The site line does not claim parallel mode.
 - The four pull requests merged on 2026-12-14 each say "Fixes" their issue, and
   GitHub lists that issue as closed by them: #3798 closes #3785 (opened
   2026-12-13), #3799 closes #421 (opened 2013-08-09), ginkgo #1713 closes #980
