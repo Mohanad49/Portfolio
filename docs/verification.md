@@ -1,18 +1,19 @@
 # Verification record
 
-## Twenty-one merged pull requests and the updated resume: local checks, 2026-12-22
+## Twenty-two merged pull requests and the updated resume: local checks, 2026-12-22
 
-Nine pull requests merged from 2026-12-18 to 2026-12-21 join the list in
+Ten pull requests merged from 2026-12-18 to 2026-12-22 join the list in
 `src/data/open-source.ts`, with their merge times from the GitHub API (see the
-evidence ledger). `gh search prs --author Mohanad49 --merged` gives 21 outside
-Mohanad49's own repositories and the team repository, the same 21 the site lists. The homepage
-keeps its three featured TestNG pull requests. Its link and the page count the
-list, so both say 21. The page description names TestNG, Ginkgo, pytest, and Mocha,
-and calls the rest test tools.
+evidence ledger). The first nine were committed as `fca274c`; Pact Go #703 merged
+on 2026-12-22 and was added after it. `gh search prs --author Mohanad49 --merged`
+gives 22 outside Mohanad49's own repositories and the team repository, the same 22
+the site lists. The homepage keeps its three featured TestNG pull requests. Its
+link and the page count the list, so both say 22. The page description names
+TestNG, Ginkgo, pytest, and Mocha, and calls the rest test tools.
 
-`/resume.pdf` is the owner's resume of 2026-12-22, SHA-256 `f74d2171...ffd1`
-(192,727 bytes). Its text differs from the previous one only in the heading
-"Open Source Contributions (21 merged pull requests)". The checksum test pins it.
+`/resume.pdf` is the owner's resume of 2026-12-22, SHA-256 `30ac87ff...aefe`
+(192,537 bytes). Its text differs from the previous one only in the heading
+"Open Source Contributions (22 merged pull requests)". The checksum test pins it.
 
 The first full run failed one test on all nine projects: "320px reflow and 200%
 text resizing keep the page within the viewport". Nothing overflowed, but at 200%
@@ -28,28 +29,37 @@ the icon, because it is the Icon component's own element. The icon had always be
 24px, with no hover nudge. It is now reached with `:global(svg)` for its placement
 only, so it keeps the size and spacing it had.
 
-On the final build:
+On the final build, with all 22:
 
-- `astro check` and ESLint: clean. Build: 21 pages. The built homepage says "All 21
-  merged pull requests", `/open-source` has 21 rows, and `dist/resume.pdf` is the
+- `astro check` and ESLint: clean. Build: 21 pages. The built homepage says "All 22
+  merged pull requests", `/open-source` has 22 rows, and `dist/resume.pdf` is the
   new file byte for byte.
 - Playwright on the production build, Chromium, Firefox, and WebKit at desktop,
-  tablet, and mobile sizes: the run before the icon fix passed 502 with 12 skipped.
-  The run on the final build, with the 15-minute load average near 57, passed 500,
-  skipped 12, and failed 2 on Chromium at desktop size. The restored-history test
-  found the headline still moving, and the case-study test caught Chrome's own
-  "Transition was aborted because of invalid state. Page already revealed" from a
-  cross-document view transition. Neither touches `/open-source`, the only change
-  since the clean run, and both passed 5 of 5 when rerun at a load near 5.
-- Mobile Lighthouse, three runs per route: the first run, under the same load,
-  failed the homepage's performance floor with a median of 0.87 (0.79, 0.87, 0.90).
-  The homepage's markup and scripts did not change except for the count in one
-  link. Two later runs passed every assertion on seven routes, with medians of 98
-  to 99, the last one on the final build. These are lab results.
+  tablet, and mobile sizes, run as one process per engine with two workers each:
+  500 passed, 12 skipped, and 2 failed on WebKit at desktop size. Both hit the
+  40-second limit for a whole test that opens many pages in turn (the motion-enabled
+  accessibility check and the bookmark check), while six workers shared the machine.
+  With nothing else running, all of desktop WebKit passed (54, with 2 skipped), and
+  the two tests passed 5 of 5 more, in 15 to 20 seconds each. Every test in the
+  matrix has therefore passed on this build, though not in one run.
+- Mobile Lighthouse, three runs per route, on its own: every assertion passed on
+  seven routes, with medians of 98 to 99. These are lab results.
 - Fresh-page captures on this Mac's GPU at phone, tablet, and desktop sizes: the
-  page cold, its rows arriving, the longest name ("Robot Framework Browser #5748")
-  wrapping between words with no overflow, and the homepage section linking to the
-  page. No browser errors were logged.
+  page cold with Pact Go #703 first, its rows arriving, the longest name ("Robot
+  Framework Browser #5748") with no overflow, and the homepage section linking to
+  the page. No browser errors were logged.
+
+Earlier the same day, on the build with 21 (`fca274c`):
+
+- The matrix passed 500, skipped 12, and failed 2 on Chromium at desktop size, with
+  the 15-minute load average near 57. The restored-history test found the headline
+  still moving, and the case-study test caught Chrome's own "Transition was aborted
+  because of invalid state. Page already revealed" from a cross-document view
+  transition. Both passed 5 of 5 when rerun at a load near 5, and both passed in the
+  run above.
+- The first Lighthouse run, under the same load, failed the homepage's performance
+  floor with a median of 0.87 (0.79, 0.87, 0.90). Two later runs passed.
+- The hosted checks on `fca274c` passed: `verify`, `windows`, and Vercel.
 
 ## Two scroll races, D-037: local checks, 2026-12-18
 

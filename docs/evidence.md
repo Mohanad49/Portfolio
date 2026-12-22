@@ -32,10 +32,10 @@ local copy verification. Public copy links to the retained source commits.
   The owner explicitly confirmed the updated case and defect totals on 2026-10-23.
   The local DOCX and PDF already contain those totals. The published PDF is an exact
   copy of the owner's resume as updated on 2026-12-22, SHA-256
-  f74d21713f2d5bc0a8cf3fa163e39a9ad7853b7b94fef4633762ff07dce8ffd1 (192,727 bytes).
+  30ac87ffc38864aa0e6af78abfe7977d66cdf4faaa9382149def2deea226aefe (192,537 bytes).
   Its text differs from the 2026-12-10 version (SHA-256
   31ed1a199c93e59433f858b74cec4bb3fb8893d868ee18700d3068c85661e00c) only in the
-  heading "Open Source Contributions (21 merged pull requests)". The 2026-12-10
+  heading "Open Source Contributions (22 merged pull requests)". The 2026-12-10
   version added the ISTQB CT-GenAI certification, to the summary and the
   certifications list. Its
   employment figures are the ones above. The resume is the owner's own document and
@@ -90,15 +90,16 @@ local copy verification. Public copy links to the retained source commits.
 ## Merged open-source pull requests
 
 Checked on 2026-12-22 through the GitHub API. Each is merged and authored by
-Mohanad49. `gh search prs --author Mohanad49 --merged` lists 21 merged pull
+Mohanad49. `gh search prs --author Mohanad49 --merged` lists 22 merged pull
 requests outside Mohanad49's own repositories and the
-AhmedWaleedElFar/31-5allasny-Finance team repository, the same 21 as below. Pull
+AhmedWaleedElFar/31-5allasny-Finance team repository, the same 22 as below. Pull
 requests still in review are left out until they merge. The site reads them from
 one list, `src/data/open-source.ts`: the `/open-source` page shows all of them,
 newest first by merge time, and the homepage shows the three marked as featured.
 
 | Pull request | Merged (UTC) | Homepage | Line on the site |
 | --- | --- | --- | --- |
+| [pact-foundation/pact-go#703](https://github.com/pact-foundation/pact-go/pull/703) | 2026-12-22 02:04 | | A `Port` set in `MockHTTPProviderConfig` holds for every test on that provider, instead of only the first; fixes issue #475, open since 2024 |
 | [mochajs/mocha#6497](https://github.com/mochajs/mocha/pull/6497) | 2026-12-21 17:18 | | Mocha fails with an error that names the file when a test file never finishes loading, instead of exiting with success and no output; fixes issue #4948, open since 2022 |
 | [codeceptjs/CodeceptJS#5937](https://github.com/codeceptjs/CodeceptJS/pull/5937) | 2026-12-21 12:38 | | With `mocha.retries` set, failing scenarios from `.feature` files are retried like classic scenarios; part of issue #2961 |
 | [testng-team/testng#3801](https://github.com/testng-team/testng/pull/3801) | 2026-12-20 15:07 | | The per-class JUnit reports list the test methods an excluded group leaves out, as skipped, the way they already listed disabled ones, for a bug reported in 2018 (issue #1830) |
@@ -121,6 +122,11 @@ newest first by merge time, and the homepage shows the three marked as featured.
 | [testng-team/testng#3605](https://github.com/testng-team/testng/pull/3605) | 2026-11-24 08:11 | | The parallel data-provider test checks that all 2,000 results arrive |
 | [mobile-dev-inc/Maestro#3577](https://github.com/mobile-dev-inc/Maestro/pull/3577) | 2026-09-14 09:54 | | A dead link in the docs is fixed |
 
+- Pact Go #703 says "Fixes #475", and GitHub lists that issue as closed by it. #475
+  was opened on 2024-12-27. The pull request tells the maintainers about two changes
+  that follow from the fix: `Port` now also wins over `AllowedMockServerPorts` after
+  the first test, and a fixed port that is busy fails a later test instead of moving
+  it to a random port. The site line covers only the configured port.
 - Of the nine merged from 2026-12-18 to 2026-12-21, six say "Fixes" or "Closes"
   their issue, and GitHub lists that issue as closed by them: robotframework-browser
   #5746, gomega #952, ginkgo #1716, pytest #8654 (opened 2020-06-02), test-reporter

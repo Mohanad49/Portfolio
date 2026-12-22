@@ -15,6 +15,7 @@ export interface PullRequest {
 }
 
 const pullRequests: PullRequest[] = [
+  { project: 'Pact Go', number: 703, href: 'https://github.com/pact-foundation/pact-go/pull/703', merged: '2026-12-22T02:04:45Z', note: 'A `Port` set in `MockHTTPProviderConfig` now holds for every test on that provider, instead of only the first. Fixes issue #475, open since 2024.' },
   { project: 'Mocha', number: 6497, href: 'https://github.com/mochajs/mocha/pull/6497', merged: '2026-12-21T17:18:02Z', note: 'Mocha now fails with an error that names the file when a test file never finishes loading, instead of exiting with success and no output. Fixes issue #4948, open since 2022.' },
   { project: 'CodeceptJS', number: 5937, href: 'https://github.com/codeceptjs/CodeceptJS/pull/5937', merged: '2026-12-21T12:38:28Z', note: 'With `mocha.retries` set, failing scenarios from `.feature` files are now retried like classic scenarios. Part of issue #2961.' },
   { project: 'TestNG', number: 3801, href: 'https://github.com/testng-team/testng/pull/3801', merged: '2026-12-20T15:07:25Z', note: 'The per-class JUnit reports now list the test methods an excluded group leaves out, as skipped, the way they already listed disabled ones, for a bug reported in 2018 (issue #1830).' },
