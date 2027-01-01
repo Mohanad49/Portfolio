@@ -1,7 +1,7 @@
 ---
 import Icon from '../Icon.astro';
-import { featured, merged, noteParts } from '../../data/open-source';
-// The homepage keeps to the pull requests that matter most; /open-source lists every merged one.
+import { featured, noteParts, roundTotal } from '../../data/open-source';
+// The homepage keeps to the first three; /open-source has ten with notes and every merged one by project.
 ---
 <section class="upstream" id="open-source" aria-labelledby="upstream-title">
   <div class="upstream-copy">
@@ -18,6 +18,6 @@ import { featured, merged, noteParts } from '../../data/open-source';
       <p>{noteParts(item.note).map(part => part.code ? <code>{part.text}</code> : part.text)}</p>
     </li>)}
   </ul>
-  <p class="upstream-more"><a class="text-link text-link--quiet" href="/open-source">All {merged.length} merged pull requests <Icon /></a></p>
+  <p class="upstream-more"><a class="text-link text-link--quiet" href="/open-source">All {roundTotal} merged pull requests <Icon /></a></p>
   </div>
 </section>

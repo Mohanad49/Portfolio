@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { bring, released, withoutStage } from './support';
 
 const routes = ['/', '/work', '/work/testpulse', '/work/caldiy', '/work/llm-evaluation', '/open-source'];
-const resumeDigest = '30ac87ffc38864aa0e6af78abfe7977d66cdf4faaa9382149def2deea226aefe';
+const resumeDigest = '340aadf47a621ef37e87c85555839a4f425cab32c390e467e7215943c343dd30';
 
 // The stage has its own tests in stage.spec.ts.
 test.beforeEach(async ({ page }) => { await withoutStage(page); });
@@ -157,53 +157,58 @@ test('keyboard navigation exposes a visible skip link and focus ring', async ({ 
   expect(await page.locator(':focus').evaluate(element => getComputedStyle(element).outlineStyle)).toBe('solid');
 });
 
-test('the open-source page lists every merged pull request, newest first, and the homepage features three of them', async ({ page }) => {
+test('the open-source page opens with ten merged pull requests, lists every one by project, and the homepage features the first three', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/open-source');
   await expect(page).toHaveTitle('Open-source contributions | Mohanad Yehia');
   await expect(page.locator('h1')).toHaveText('Merged upstream.');
   await expect(page.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('href', '/#open-source');
-  // Merged pull requests only, each linking to its own source, with the month it merged.
+  // Ten with a note each, in the order I would point to them, and the month each merged.
   const rows = page.locator('.pulls-list > li');
-  await expect(rows.getByRole('heading', { level: 3 })).toHaveText(['Pact Go #703', 'Mocha #6497', 'CodeceptJS #5937', 'TestNG #3801', 'Test Reporter #909', 'pytest #15492', 'Ginkgo #1717', 'Gomega #953', 'GreenMail #1184', 'Robot Framework Browser #5748', 'Ginkgo #1714', 'Ginkgo #1713', 'TestNG #3798', 'TestNG #3799', 'Allure 3 #1385', 'TestNG #3637', 'TestNG #3638', 'TestNG #3636', 'TestNG docs #89', 'TestNG #3622', 'TestNG #3605', 'Maestro #3577']);
-  const pulls = await rows.evaluateAll(items => items.map(item => ({ href: item.querySelector('a')?.getAttribute('href'), merged: item.querySelector('time')?.getAttribute('datetime') ?? '' })));
-  expect(pulls.map(pull => pull.href)).toEqual([
-    'https://github.com/pact-foundation/pact-go/pull/703',
-    'https://github.com/mochajs/mocha/pull/6497',
-    'https://github.com/codeceptjs/CodeceptJS/pull/5937',
-    'https://github.com/testng-team/testng/pull/3801',
-    'https://github.com/dorny/test-reporter/pull/909',
-    'https://github.com/pytest-dev/pytest/pull/15492',
-    'https://github.com/onsi/ginkgo/pull/1717',
-    'https://github.com/onsi/gomega/pull/953',
-    'https://github.com/greenmail-mail-test/greenmail/pull/1184',
-    'https://github.com/MarketSquare/robotframework-browser/pull/5748',
-    'https://github.com/onsi/ginkgo/pull/1714',
-    'https://github.com/onsi/ginkgo/pull/1713',
-    'https://github.com/testng-team/testng/pull/3798',
-    'https://github.com/testng-team/testng/pull/3799',
-    'https://github.com/allure-framework/allure3/pull/1385',
-    'https://github.com/testng-team/testng/pull/3637',
-    'https://github.com/testng-team/testng/pull/3638',
-    'https://github.com/testng-team/testng/pull/3636',
-    'https://github.com/testng-team/testng-team.github.io/pull/89',
+  await expect(rows.getByRole('heading', { level: 3 })).toHaveText(['TestNG #3622', 'pytest #15492', 'REST Assured #2098', 'Mocha #6497', 'Ginkgo #1713', 'JMeter Plugins #935', 'Jenkins Performance plugin #540', 'Pact Go #703', 'Allure 3 #1385', 'Test Reporter #909']);
+  const links = (anchors: Element[]) => anchors.map(anchor => anchor.getAttribute('href'));
+  const highlights = await rows.getByRole('link').evaluateAll(links);
+  expect(highlights).toEqual([
     'https://github.com/testng-team/testng/pull/3622',
-    'https://github.com/testng-team/testng/pull/3605',
-    'https://github.com/mobile-dev-inc/Maestro/pull/3577',
+    'https://github.com/pytest-dev/pytest/pull/15492',
+    'https://github.com/rest-assured/rest-assured/pull/2098',
+    'https://github.com/mochajs/mocha/pull/6497',
+    'https://github.com/onsi/ginkgo/pull/1713',
+    'https://github.com/undera/jmeter-plugins/pull/935',
+    'https://github.com/jenkinsci/performance-plugin/pull/540',
+    'https://github.com/pact-foundation/pact-go/pull/703',
+    'https://github.com/allure-framework/allure3/pull/1385',
+    'https://github.com/dorny/test-reporter/pull/909',
   ]);
-  const merged = pulls.map(pull => Date.parse(pull.merged));
-  expect(merged.every(time => Number.isFinite(time))).toBe(true);
-  expect(merged).toEqual([...merged].sort((a, b) => b - a));
-  await expect(rows.locator('.pull-month')).toHaveText([...Array(15).fill('Merged Dec 2026'), ...Array(6).fill('Merged Nov 2026'), 'Merged Sep 2026']);
+  await expect(rows.locator('.pull-month')).toHaveText(['Merged Nov 2026', ...Array(9).fill('Merged Dec 2026')]);
   // The upstream line is drawing, so assistive technology never meets it.
   for (const graph of await rows.locator('.pull-merge').all()) await expect(graph).toHaveAttribute('aria-hidden', 'true');
-  // The homepage features three of the same pull requests, and its link to this page counts all of them.
+  // Every merged pull request, once, under its project, most first. The counts shown match the links.
+  const record = page.locator('.record');
+  await expect(record.getByRole('heading', { level: 2 })).toHaveText('Every one, by project.');
+  await expect(record.locator('.record-lede')).toHaveText('100 pull requests in 37 repositories, counted on 1 January 2027, under the titles they have on GitHub.');
+  const projects = await record.locator('.record-project').evaluateAll(items => items.map(item => ({
+    count: Number.parseInt(item.querySelector('.record-count')?.textContent ?? '', 10),
+    pulls: [...item.querySelectorAll('a')].map(anchor => ({ href: anchor.getAttribute('href') ?? '', text: anchor.textContent?.trim() ?? '' })),
+  })));
+  expect(projects).toHaveLength(37);
+  expect(projects.map(project => project.count)).toEqual(projects.map(project => project.pulls.length));
+  expect(projects.map(project => project.count)).toEqual(projects.map(project => project.count).sort((a, b) => b - a));
+  for (const project of projects) expect(new Set(project.pulls.map(pull => pull.href.replace(/\/pull\/\d+$/, ''))).size).toBe(1);
+  const all = projects.flatMap(project => project.pulls);
+  expect(all).toHaveLength(100);
+  expect(new Set(all.map(pull => pull.href)).size).toBe(100);
+  for (const pull of all) {
+    expect(pull.href).toMatch(/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+$/);
+    expect(pull.text).toMatch(new RegExp(`^#${pull.href.split('/').pop()} .{8,}`));
+  }
+  for (const href of highlights) expect(all.map(pull => pull.href)).toContain(href);
+  await expect(record.getByRole('link', { name: 'The current list on GitHub' })).toHaveAttribute('href', /^https:\/\/github\.com\/search\?q=is%3Apr\+is%3Amerged\+author%3AMohanad49/);
+  // The homepage features the first three, and its link to this page rounds the count down.
   await page.goto('/');
   const section = page.locator('#open-source');
-  const featured = await section.getByRole('list', { name: 'Merged pull requests' }).getByRole('link').evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')));
-  expect(featured).toHaveLength(3);
-  for (const href of featured) expect(pulls.map(pull => pull.href)).toContain(href);
-  await section.getByRole('link', { name: 'All 22 merged pull requests' }).click();
+  expect(await section.getByRole('list', { name: 'Merged pull requests' }).getByRole('link').evaluateAll(links)).toEqual(highlights.slice(0, 3));
+  await section.getByRole('link', { name: 'All 100+ merged pull requests' }).click();
   await expect(page).toHaveURL(/\/open-source\/?$/);
   await expect(page.locator('h1')).toHaveText('Merged upstream.');
 });

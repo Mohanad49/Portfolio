@@ -59,14 +59,14 @@ test('merged open-source work sits between Experience and Approach and leaves th
   await expect(section.getByRole('heading', { level: 2 })).toHaveText('Merged upstream.');
   // Merged pull requests only, each linking to its own source.
   const links = section.getByRole('list', { name: 'Merged pull requests' }).getByRole('link');
-  await expect(links).toHaveText(['TestNG #3622', 'TestNG #3637', 'TestNG #3638']);
+  await expect(links).toHaveText(['TestNG #3622', 'pytest #15492', 'REST Assured #2098']);
   expect(await links.evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')))).toEqual([
     'https://github.com/testng-team/testng/pull/3622',
-    'https://github.com/testng-team/testng/pull/3637',
-    'https://github.com/testng-team/testng/pull/3638',
+    'https://github.com/pytest-dev/pytest/pull/15492',
+    'https://github.com/rest-assured/rest-assured/pull/2098',
   ]);
   // The rest are one quiet link away.
-  await expect(section.getByRole('link', { name: 'All 22 merged pull requests' })).toHaveAttribute('href', '/open-source');
+  await expect(section.getByRole('link', { name: 'All 100+ merged pull requests' })).toHaveAttribute('href', '/open-source');
   // The stage maps chapters by document order, so the section must not become a station of its own.
   expect(await page.evaluate(() => {
     const experience = document.getElementById('experience');

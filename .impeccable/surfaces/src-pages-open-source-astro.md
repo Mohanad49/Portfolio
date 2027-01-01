@@ -2,12 +2,13 @@
 version: 1
 slug: "src-pages-open-source-astro"
 primary_target: "src/pages/open-source.astro"
-related_targets: ["src/data/open-source.ts","src/components/stage/Upstream.astro","src/scripts/motion.ts"]
+related_targets: ["src/data/open-source.ts","src/data/merged-pulls.json","src/components/stage/Upstream.astro","src/scripts/motion.ts"]
 ---
 
-# Merged pull requests list, D-034
+# Merged pull requests list, D-034 and D-038
 
-Mode: Read. Primary target: src/pages/open-source.astro. Data: src/data/open-source.ts.
+Mode: Read. Primary target: src/pages/open-source.astro. Data: src/data/open-source.ts
+for the ten with notes, src/data/merged-pulls.json for the whole record.
 
 Audience: recruiters and hiring engineers who followed the homepage's Merged upstream
 section and want the whole record. Job: see every merged pull request, what it changed,
@@ -19,6 +20,10 @@ the homepage's upstream line complete (rule down the left edge, branch merged at
 name, number lit) so the page reads as the rest of that section. Rows travel in like the
 archive rows; nothing waits behind them because they hold links.
 
-Constraints: merged pull requests only, newest first by merge time; one list shared with
-the homepage, which features three; no artwork until concepts are selected; no navigation
+Since D-038 the page has two parts. Ten rows as above, in the order the owner would point to
+them. Then the whole record by project: smaller, denser, in two columns where there is room,
+each pull request under its GitHub title, with a link to the current search on GitHub.
+
+Constraints: merged pull requests only; the homepage features the first three of the ten and
+quotes the count rounded down to a hundred; no artwork until concepts are selected; no navigation
 entry. Every line traces to its pull request in docs/evidence.md.
