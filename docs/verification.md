@@ -1,5 +1,32 @@
 # Verification record
 
+## 100 merged pull requests, D-038: hosted checks, 2027-01-01
+
+GitHub's search and its GraphQL API both count 100 merged pull requests in 37
+repositories outside Mohanad49's own and the team repository. The titles, numbers, and
+merge times in `src/data/merged-pulls.json` come from that answer. The ten notes on
+`/open-source` were checked against each pull request.
+
+The first build failed the 320px test with 200% text, because words in two headings
+broke. The smallest sizes of the pull request and project headings are now a little
+lower, and no word breaks in Chromium, Firefox, or WebKit.
+
+On `ea974c3`, in run 53175841908:
+
+- `verify`: `astro check`, ESLint, and the build passed. Playwright passed 502 checks
+  on Chromium, Firefox, and WebKit at desktop, tablet, and mobile sizes, with 12
+  skipped and none failed. Mobile Lighthouse passed every assertion on seven routes,
+  three runs each.
+- `windows`: 169 passed and 6 skipped on Chrome, Edge, and Firefox.
+
+Local full runs were started and stopped, because other work had this Mac at a load
+near 200 and two Firefox tests reached their time limit. They are not counted here.
+
+The pages were also viewed at 1440 and 390 pixels. Nothing overflowed from 320 to 1440.
+
+`/resume.pdf` is the owner's resume of 2027-01-01, SHA-256 `340aadf4...dd30`
+(143,074 bytes). The checksum test pins it.
+
 ## Twenty-two merged pull requests and the updated resume: local checks, 2026-12-22
 
 Ten pull requests merged from 2026-12-18 to 2026-12-22 join the list in

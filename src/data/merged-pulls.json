@@ -1,0 +1,179 @@
+{
+  "counted": "2027-01-01",
+  "projects": [
+    { "project": "Ginkgo", "repository": "onsi/ginkgo", "pulls": [
+      {"number": 1741, "title": "Create the directory of the merged TeamCity report", "merged": "2026-12-27T13:52:14Z"},
+      {"number": 1729, "title": "List the labels of in-package tests next to a _test package", "merged": "2026-12-25T16:48:07Z"},
+      {"number": 1728, "title": "Accept a comma-separated list in ginkgo generate --tags", "merged": "2026-12-25T16:48:01Z"},
+      {"number": 1725, "title": "Keep the whole file name in ginkgo generate", "merged": "2026-12-23T18:18:22Z"},
+      {"number": 1723, "title": "Close the suite under the same name it was started with in TeamCity reports", "merged": "2026-12-23T13:41:55Z"},
+      {"number": 1721, "title": "Report the Focus decorator in ginkgo outline", "merged": "2026-12-22T13:49:14Z"},
+      {"number": 1720, "title": "Use the whole of go.mod to work out the import path in ginkgo generate", "merged": "2026-12-22T13:49:09Z"},
+      {"number": 1717, "title": "Only remove Focus decorators in ginkgo unfocus", "merged": "2026-12-19T15:22:40Z"},
+      {"number": 1714, "title": "Fail on package arguments that don't exist", "merged": "2026-12-14T13:29:35Z"},
+      {"number": 1713, "title": "Run outer AfterAll and DeferCleanup when a nested BeforeAll skips the last spec", "merged": "2026-12-14T13:16:36Z"}
+    ] },
+    { "project": "Gomega", "repository": "onsi/gomega", "pulls": [
+      {"number": 967, "title": "Compare timestamps by their time in MatchYAML", "merged": "2026-12-27T13:52:26Z"},
+      {"number": 966, "title": "Keep the end of long words in gmeasure's tables", "merged": "2026-12-27T13:52:18Z"},
+      {"number": 963, "title": "Don't change the headers given to ghttp's RespondWith handlers", "merged": "2026-12-25T16:48:18Z"},
+      {"number": 962, "title": "Don't take what follows the root element for a part of it in MatchXML", "merged": "2026-12-25T16:48:12Z"},
+      {"number": 959, "title": "HaveField: return an error for fields that can't be read instead of panicking", "merged": "2026-12-23T13:49:10Z"},
+      {"number": 958, "title": "gstruct: return an error for a nil actual instead of panicking", "merged": "2026-12-23T13:43:15Z"},
+      {"number": 955, "title": "HaveExactElements: return an error for non-collection actuals instead of panicking", "merged": "2026-12-22T13:49:09Z"},
+      {"number": 953, "title": "matchers: don't panic on a nil response in the HTTP matchers", "merged": "2026-12-19T15:21:27Z"}
+    ] },
+    { "project": "JMeter Plugins", "repository": "undera/jmeter-plugins", "pulls": [
+      {"number": 945, "title": "fix(json): keep the values when JSON Formatter formats a response", "merged": "2026-12-26T18:52:18Z"},
+      {"number": 944, "title": "fix(json): only accept null when \"Expect null\" is checked", "merged": "2026-12-26T18:52:10Z"},
+      {"number": 943, "title": "fix(casutg): skip schedule rows with 0 threads in Ultimate Thread Group", "merged": "2026-12-26T17:24:52Z"},
+      {"number": 942, "title": "fix(json): write decimals with a dot in every locale", "merged": "2026-12-24T17:15:43Z"},
+      {"number": 937, "title": "fix(tst): include the last level of a descending step load profile", "merged": "2026-12-23T09:12:04Z"},
+      {"number": 938, "title": "fix(cmn): quote labels in the CSV export of the charts", "merged": "2026-12-22T21:01:23Z"},
+      {"number": 936, "title": "fix(csvars): read quoted values that end on the same line", "merged": "2026-12-22T19:01:20Z"},
+      {"number": 935, "title": "fix(autostop): count every sample in the percentile criterion", "merged": "2026-12-22T18:57:28Z"}
+    ] },
+    { "project": "TestNG", "repository": "testng-team/testng", "pulls": [
+      {"number": 3801, "title": "fix(reporters): list the test methods a run leaves out in the JUnit report", "merged": "2026-12-20T15:07:25Z"},
+      {"number": 3798, "title": "fix(core): give each call in ISuite.getAllInvokedMethods its own date", "merged": "2026-12-14T07:44:55Z"},
+      {"number": 3799, "title": "fix(reporters): keep the start order of same-priority results in JUnit reports", "merged": "2026-12-14T07:42:08Z"},
+      {"number": 3637, "title": "fix(reporters): count overlapping results once in the Times panel total", "merged": "2026-11-30T10:52:08Z"},
+      {"number": 3638, "title": "fix(core): resolve symbolic links in testng.test.classpath entries on Windows", "merged": "2026-11-30T10:50:39Z"},
+      {"number": 3636, "title": "test(dataprovider): check parallel data-provider results on all three pools", "merged": "2026-11-28T17:02:13Z"},
+      {"number": 3622, "title": "fix(core): match testng.test.classpath entries through their canonical path", "merged": "2026-11-25T13:31:17Z"},
+      {"number": 3605, "title": "test(dataprovider): expect all 2000 results of ParallelDataProvider2Sample", "merged": "2026-11-24T08:11:06Z"}
+    ] },
+    { "project": "GreenMail", "repository": "greenmail-mail-test/greenmail", "pulls": [
+      {"number": 1243, "title": "IMAP: Compare the full message size in SEARCH LARGER and SMALLER", "merged": "2026-12-27T13:12:31Z"},
+      {"number": 1242, "title": "IMAP: Match the whole day in SEARCH ON and SENTON", "merged": "2026-12-27T12:53:53Z"},
+      {"number": 1225, "title": "IMAP: Include the last message for '*' in UID EXPUNGE", "merged": "2026-12-25T09:51:59Z"},
+      {"number": 1218, "title": "IMAP: Include the last message for '*' in STORE, COPY and MOVE", "merged": "2026-12-23T13:17:16Z"},
+      {"number": 1214, "title": "IMAP: Accept SEARCH and SORT keys in any case", "merged": "2026-12-22T12:15:58Z"},
+      {"number": 1213, "title": "IMAP: Support '*' in SEARCH sequence sets", "merged": "2026-12-22T11:59:48Z"},
+      {"number": 1184, "title": "IMAP: Match substrings in SEARCH FROM, TO, CC and BCC", "merged": "2026-12-19T07:47:36Z"}
+    ] },
+    { "project": "Jenkins Performance plugin", "repository": "jenkinsci/performance-plugin", "pulls": [
+      {"number": 553, "title": "Leave skipped tests out of JUnit reports", "merged": "2027-01-01T16:29:22Z"},
+      {"number": 546, "title": "Read the month of dates without milliseconds", "merged": "2026-12-28T09:34:04Z"},
+      {"number": 547, "title": "Detect wrk reports of a minute or longer", "merged": "2026-12-28T09:32:25Z"},
+      {"number": 544, "title": "Read microseconds in wrk reports", "merged": "2026-12-22T22:30:45Z"},
+      {"number": 545, "title": "Read JMeter CSV reports with a pipe as delimiter", "merged": "2026-12-22T22:28:10Z"},
+      {"number": 540, "title": "Leave errored samples out of the average when their response time is excluded", "merged": "2026-12-22T20:35:07Z"},
+      {"number": 541, "title": "Install the CI Python packages in a virtual environment", "merged": "2026-12-22T17:49:59Z"}
+    ] },
+    { "project": "Jenkins Analysis Model", "repository": "jenkinsci/analysis-model", "pulls": [
+      {"number": 1640, "title": "Read Checkov reports with several frameworks", "merged": "2026-12-27T16:12:23Z"},
+      {"number": 1641, "title": "Read the JSON array that Revive writes", "merged": "2026-12-27T16:11:18Z"},
+      {"number": 1638, "title": "Read all issues of a Staticcheck report", "merged": "2026-12-23T14:24:13Z"},
+      {"number": 1637, "title": "Read Ruff issues without a code or URL", "merged": "2026-12-23T14:20:17Z"}
+    ] },
+    { "project": "Jenkins Coverage Model", "repository": "jenkinsci/coverage-model", "pulls": [
+      {"number": 398, "title": "Read all lines of a method in OpenCover reports", "merged": "2026-12-27T12:59:23Z"},
+      {"number": 396, "title": "Read all modules of an OpenCover report", "merged": "2026-12-26T21:25:16Z"},
+      {"number": 397, "title": "Fix the branch coverage of LCOV reports", "merged": "2026-12-23T14:14:58Z"}
+    ] },
+    { "project": "JUnit to CTRF", "repository": "ctrf-io/junit-to-ctrf", "pulls": [
+      {"number": 101, "title": "Report disabled GoogleTest and CTest tests as skipped", "merged": "2026-12-27T12:16:08Z"},
+      {"number": 100, "title": "Keep emoji and other characters that use surrogate pairs", "merged": "2026-12-25T18:27:39Z"},
+      {"number": 99, "title": "Leave out the suite prefix when a test has no suite name", "merged": "2026-12-23T09:05:26Z"}
+    ] },
+    { "project": "Pytest Coverage Comment", "repository": "MishaKav/pytest-coverage-comment", "pulls": [
+      {"number": 337, "title": "fix: find the previous comment after the first 30 comments", "merged": "2026-12-27T11:02:35Z"},
+      {"number": 336, "title": "fix: skip TOTAL lines printed before the coverage report", "merged": "2026-12-27T11:02:15Z"},
+      {"number": 334, "title": "fix: read coverage reports with decimal percentages", "merged": "2026-12-23T15:50:19Z"}
+    ] },
+    { "project": "Test Reporter", "repository": "dorny/test-reporter", "pulls": [
+      {"number": 915, "title": "fix(rspec-json): convert durations from seconds to milliseconds", "merged": "2026-12-23T01:18:25Z"},
+      {"number": 916, "title": "fix(dotnet-nunit): link failures to their source file", "merged": "2026-12-23T01:15:30Z"},
+      {"number": 909, "title": "fix(dart-json): report test files that fail to load", "merged": "2026-12-20T12:42:07Z"}
+    ] },
+    { "project": "CodeceptJS", "repository": "codeceptjs/CodeceptJS", "pulls": [
+      {"number": 6027, "title": "fix(puppeteer): find elements by id and name in wait methods", "merged": "2026-12-28T19:52:03Z"},
+      {"number": 5937, "title": "fix(mocha): retry Gherkin scenarios when mocha.retries is set", "merged": "2026-12-21T12:38:28Z"}
+    ] },
+    { "project": "diff-cover", "repository": "Bachmann1234/diff_cover", "pulls": [
+      {"number": 680, "title": "Count partial branches in Cobertura reports from .NET tools", "merged": "2026-12-29T04:48:03Z"},
+      {"number": 672, "title": "Fix untracked files being ignored when run from a subdirectory", "merged": "2026-12-29T04:31:41Z"}
+    ] },
+    { "project": "eslint-plugin-jest", "repository": "jest-community/eslint-plugin-jest", "pulls": [
+      {"number": 2076, "title": "fix(prefer-expect-assertions): don't carry state over from previous tests", "merged": "2026-12-26T19:18:58Z"},
+      {"number": 2075, "title": "fix(prefer-lowercase-title): only change the first character when fixing", "merged": "2026-12-26T19:16:31Z"}
+    ] },
+    { "project": "eslint-plugin-jest-dom", "repository": "testing-library/eslint-plugin-jest-dom", "pulls": [
+      {"number": 514, "title": "fix(prefer-focus): support trailing commas in autofix", "merged": "2026-12-28T18:41:33Z"},
+      {"number": 519, "title": "fix: keep the closing paren of a parenthesized element in autofixes", "merged": "2026-12-26T19:12:13Z"}
+    ] },
+    { "project": "gcovr", "repository": "gcovr/gcovr", "pulls": [
+      {"number": 1360, "title": "Read branches of Cobertura reports from .NET tools", "merged": "2026-12-28T22:04:56Z"},
+      {"number": 1359, "title": "Fix branch and pull request in the Coveralls report for GitHub Actions", "merged": "2026-12-27T12:29:27Z"}
+    ] },
+    { "project": "gofakeit", "repository": "brianvoe/gofakeit", "pulls": [
+      {"number": 469, "title": "Keep the clock reading out of past and future dates", "merged": "2026-12-24T17:58:37Z"},
+      {"number": 456, "title": "Keep # and ? in the pattern of a regex template", "merged": "2026-12-23T16:14:17Z"}
+    ] },
+    { "project": "gotests", "repository": "cweill/gotests", "pulls": [
+      {"number": 218, "title": "fix: run the remaining cases after an expected error without subtests", "merged": "2026-12-28T23:03:23Z"},
+      {"number": 219, "title": "fix: generate tests for union constraints that start with ~", "merged": "2026-12-28T23:01:50Z"}
+    ] },
+    { "project": "JUnit Report Action", "repository": "mikepenz/action-junit-report", "pulls": [
+      {"number": 1705, "title": "fix: count disabled GoogleTest tests as skipped", "merged": "2026-12-26T17:49:00Z"},
+      {"number": 1703, "title": "fix: keep special characters of test names in check_title_template", "merged": "2026-12-25T09:14:11Z"}
+    ] },
+    { "project": "pook", "repository": "h2non/pook", "pulls": [
+      {"number": 216, "title": "interceptors/httpx: fix reading compressed bodies", "merged": "2026-12-26T11:14:40Z"},
+      {"number": 202, "title": "interceptors: don't merge Set-Cookie response headers", "merged": "2026-12-23T12:46:09Z"}
+    ] },
+    { "project": "Robocop", "repository": "MarketSquare/robotframework-robocop", "pulls": [
+      {"number": 2016, "title": "fix: keep the type of lists and dictionaries in ReplaceWithVAR", "merged": "2026-12-27T11:38:15Z"},
+      {"number": 2015, "title": "fix: don't repeat the condition of inline IFs in AlignTemplatedTestCases", "merged": "2026-12-22T20:59:33Z"}
+    ] },
+    { "project": "Allure 3", "repository": "allure-framework/allure3", "pulls": [
+      {"number": 1385, "title": "Let browser shortcuts through the Awesome report hotkeys (fixes #1369)", "merged": "2026-12-07T07:36:35Z"}
+    ] },
+    { "project": "JSON Schema Faker", "repository": "json-schema-faker/json-schema-faker", "pulls": [
+      {"number": 907, "title": "fix: generate valid durations", "merged": "2026-12-30T04:18:19Z"}
+    ] },
+    { "project": "Maestro", "repository": "mobile-dev-inc/Maestro", "pulls": [
+      {"number": 3577, "title": "docs: fix dead link to the demo_app flows", "merged": "2026-09-14T09:54:44Z"}
+    ] },
+    { "project": "Mocha", "repository": "mochajs/mocha", "pulls": [
+      {"number": 6497, "title": "fix: fail when a test file never finishes loading", "merged": "2026-12-21T17:18:02Z"}
+    ] },
+    { "project": "mockery", "repository": "vektra/mockery", "pulls": [
+      {"number": 1241, "title": "fix(matryer): honor interface-level with-resets", "merged": "2026-12-29T22:30:44Z"}
+    ] },
+    { "project": "Model Bakery", "repository": "model-bakers/model_bakery", "pulls": [
+      {"number": 704, "title": "Stop passing one related field's attributes to other related objects", "merged": "2026-12-24T11:46:34Z"}
+    ] },
+    { "project": "Orval", "repository": "orval-labs/orval", "pulls": [
+      {"number": 4874, "title": "fix(mock): respect enum and const on strings with a format", "merged": "2026-12-26T19:41:29Z"}
+    ] },
+    { "project": "Pact Go", "repository": "pact-foundation/pact-go", "pulls": [
+      {"number": 703, "title": "fix(consumer): keep the configured mock server port for every test", "merged": "2026-12-22T02:04:45Z"}
+    ] },
+    { "project": "Pact JVM", "repository": "pact-foundation/pact-jvm", "pulls": [
+      {"number": 1959, "title": "fix: allow can-i-deploy to use the latest version with a tag #1512", "merged": "2026-12-29T23:35:54Z"}
+    ] },
+    { "project": "pytest", "repository": "pytest-dev/pytest", "pulls": [
+      {"number": 15492, "title": "junitxml: make record_xml_attribute work with pytest-xdist", "merged": "2026-12-20T09:19:47Z"}
+    ] },
+    { "project": "REST Assured", "repository": "rest-assured/rest-assured", "pulls": [
+      {"number": 2098, "title": "Stop RestAssuredMockMvc clearing a security context it didn't set", "merged": "2026-12-24T20:47:49Z"}
+    ] },
+    { "project": "Robot Framework Browser", "repository": "MarketSquare/robotframework-browser", "pulls": [
+      {"number": 5748, "title": "fix: share the browser timeout between the steps of a stable wait", "merged": "2026-12-18T19:31:39Z"}
+    ] },
+    { "project": "Tavern", "repository": "taverntesting/tavern", "pulls": [
+      {"number": 1191, "title": "fix: allow indexes in !force_original_structure", "merged": "2026-12-23T22:04:21Z"}
+    ] },
+    { "project": "TestNG docs", "repository": "testng-team/testng-team.github.io", "pulls": [
+      {"number": 89, "title": "docs: say that testng.test.classpath filters the class path", "merged": "2026-11-25T13:36:10Z"}
+    ] },
+    { "project": "TestProf", "repository": "test-prof/test-prof", "pulls": [
+      {"number": 381, "title": "Keep RSpec Stamp from changing example descriptions", "merged": "2026-12-28T13:50:25Z"}
+    ] },
+    { "project": "WebTest", "repository": "Pylons/webtest", "pulls": [
+      {"number": 286, "title": "Submit radio groups whose first option is disabled", "merged": "2026-12-22T15:24:19Z"}
+    ] }
+  ]
+}

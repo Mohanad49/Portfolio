@@ -560,3 +560,24 @@ Three new tests reproduce the two races and fail without the fix. Retries stay a
 0, so a race like these keeps failing the run instead of passing on a second try.
 The checks are in [verification](docs/verification.md).
 
+## D-038: 100 merged pull requests, by project
+
+On 2027-01-01 the merged pull requests reached 100, in 37 repositories. A note for
+each one no longer helps a reader, so `/open-source` now has two parts. It opens with
+the ten I would point to first, each with a note on what it changed. Under them is
+every merged pull request by project, with its title from GitHub and the day they were
+counted, and a link to the same search on GitHub for the current list.
+
+The homepage says "All 100+ merged pull requests", so the number stays true as more
+merge. Its three are now TestNG #3622, pytest #15492, and REST Assured #2098 instead
+of three from TestNG. The TestNG story from 2014 above them stays.
+
+The first screen now says what I do: automated regression for a live payments platform
+with Playwright, Maestro, and API tests, and testing by hand what automation can't
+reach. The role above it stays Software QA Engineer. The old line, "Production QA
+across web, mobile, API, and data", named no automation at all. The summary under the
+role is a little wider so that the new line takes four lines instead of five.
+
+The site also serves my resume of 2027-01-01. What changed in it is in the
+[evidence](docs/evidence.md), and the checks are in
+[verification](docs/verification.md).

@@ -246,3 +246,11 @@ are linked from PR 5 and the shared verification record.
 - [x] Keep long project names whole at 320px with 200% text.
 - [x] Check, lint, build, the full Playwright matrix, Lighthouse, and GPU captures.
 
+## 100 merged pull requests, D-038, 2027-01-01
+
+- [x] Count the merged pull requests on GitHub, and save their titles and merge times as data.
+- [x] Rebuild `/open-source`: ten with notes, then every one by project.
+- [x] Feature TestNG, pytest, and REST Assured on the homepage, and say "100+" there.
+- [x] Say what I automate on the first screen.
+- [x] Publish the resume of 2027-01-01 at `/resume.pdf` and pin its checksum.
+- [x] Check, lint, build, the full Playwright matrix, Windows, and Lighthouse, all hosted.

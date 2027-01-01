@@ -31,11 +31,14 @@ local copy verification. Public copy links to the retained source commits.
   supplied resume. Do not generalize 85% to the complete platform or mobile app.
   The owner explicitly confirmed the updated case and defect totals on 2026-10-23.
   The local DOCX and PDF already contain those totals. The published PDF is an exact
-  copy of the owner's resume as updated on 2026-12-22, SHA-256
-  30ac87ffc38864aa0e6af78abfe7977d66cdf4faaa9382149def2deea226aefe (192,537 bytes).
-  Its text differs from the 2026-12-10 version (SHA-256
-  31ed1a199c93e59433f858b74cec4bb3fb8893d868ee18700d3068c85661e00c) only in the
-  heading "Open Source Contributions (22 merged pull requests)". The 2026-12-10
+  copy of the owner's resume as updated on 2027-01-01, SHA-256
+  340aadf47a621ef37e87c85555839a4f425cab32c390e467e7215943c343dd30 (143,074 bytes).
+  Its text differs from the 2026-12-22 version (SHA-256
+  30ac87ffc38864aa0e6af78abfe7977d66cdf4faaa9382149def2deea226aefe) in six places the
+  owner asked for: "1.5 years" in the summary, Arabic localization and RTL layouts in
+  the Blue Ribbon scope and in the skills, the Atos defect in the wording this site
+  already uses, "100+ merged pull requests" in the open-source heading, and no C++.
+  The 2026-12-22 version had changed only that heading. The 2026-12-10
   version added the ISTQB CT-GenAI certification, to the summary and the
   certifications list. Its
   employment figures are the ones above. The resume is the owner's own document and
@@ -89,13 +92,32 @@ local copy verification. Public copy links to the retained source commits.
 
 ## Merged open-source pull requests
 
-Checked on 2026-12-22 through the GitHub API. Each is merged and authored by
-Mohanad49. `gh search prs --author Mohanad49 --merged` lists 22 merged pull
-requests outside Mohanad49's own repositories and the
-AhmedWaleedElFar/31-5allasny-Finance team repository, the same 22 as below. Pull
-requests still in review are left out until they merge. The site reads them from
-one list, `src/data/open-source.ts`: the `/open-source` page shows all of them,
-newest first by merge time, and the homepage shows the three marked as featured.
+Checked on 2027-01-01 through the GitHub API. The search linked from the site,
+`is:pr is:merged author:Mohanad49 -user:Mohanad49 -user:AhmedWaleedElFar`, lists 100
+merged pull requests in 37 repositories. The two exclusions are Mohanad49's own
+repositories and the AhmedWaleedElFar/31-5allasny-Finance team repository. Pull
+requests still in review are left out until they merge.
+
+`src/data/merged-pulls.json` holds all 100 by project, with the title and merge time
+the API returned that day. `/open-source` lists them under those titles, with the day
+they were counted. Everywhere else the site says "100+", and the page links to the
+search for the current list. `src/data/open-source.ts` holds the ten with a written
+note. The homepage shows the first three: TestNG #3622, pytest #15492, and REST
+Assured #2098.
+
+Seven of those ten notes were already on the site and are sourced in the table below.
+The three new ones:
+
+| Pull request | Merged (UTC) | Line on the site |
+| --- | --- | --- |
+| [rest-assured/rest-assured#2098](https://github.com/rest-assured/rest-assured/pull/2098) | 2026-12-24 20:47 | RestAssuredMockMvc no longer clears a Spring Security context that the test set itself, so a second request still runs as the same user. Says "Fixes #1617", opened 2022-08-24 and now closed. |
+| [undera/jmeter-plugins#935](https://github.com/undera/jmeter-plugins/pull/935) | 2026-12-22 18:57 | The percentile criterion of AutoStop counts every sample, instead of only one per second, so a slow P90 no longer goes unnoticed. The pull request gives the numbers: at 500 requests a second it used 1 of the 500. |
+| [jenkinsci/performance-plugin#540](https://github.com/jenkinsci/performance-plugin/pull/540) | 2026-12-22 20:35 | With errored samples excluded, the average response time is divided by the samples it counts, instead of by all of them. Says "Fixes #495", opened 2019-12-19. |
+
+### The 22 listed until 2026-12-22
+
+The notes the site had before the list was grouped by project. The homepage column is
+the order it used then.
 
 | Pull request | Merged (UTC) | Homepage | Line on the site |
 | --- | --- | --- | --- |
